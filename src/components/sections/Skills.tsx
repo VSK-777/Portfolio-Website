@@ -5,40 +5,64 @@ import { Code2, Database, Layout, Server, Wrench, Binary, Layers, Sparkles, Shie
 import { SectionIntro } from '@/components/ui/SectionIntro';
 import type { MarkdownDocument } from '@/lib/content';
 
+type SkillTier = 'Projects' | 'Working' | 'Tools';
+
+interface ParsedSkill {
+  label: string;
+  tier: SkillTier;
+}
+
 const getCategoryIcon = (title: string) => {
   const t = title.toLowerCase();
-  if (t.includes('language')) return <Code2 size={24} />;
-  if (t.includes('backend') || t.includes('framework')) return <Server size={24} />;
-  if (t.includes('frontend')) return <Layout size={24} />;
-  if (t.includes('database')) return <Database size={24} />;
-  if (t.includes('computer science') || t.includes('core')) return <Binary size={24} />;
-  if (t.includes('ai') || t.includes('generative')) return <Sparkles size={24} />;
-  if (t.includes('testing') || t.includes('observability')) return <ShieldCheck size={24} />;
-  if (t.includes('tool')) return <Wrench size={24} />;
-  return <Layers size={24} />;
+  if (t.includes('language') || t.includes('computer science')) return <Code2 size={24} aria-hidden="true" />;
+  if (t.includes('backend')) return <Server size={24} aria-hidden="true" />;
+  if (t.includes('frontend')) return <Layout size={24} aria-hidden="true" />;
+  if (t.includes('database') || t.includes('infrastructure')) return <Database size={24} aria-hidden="true" />;
+  if (t.includes('generative') || t.includes('ai')) return <Sparkles size={24} aria-hidden="true" />;
+  if (t.includes('testing') || t.includes('monitoring')) return <ShieldCheck size={24} aria-hidden="true" />;
+  if (t.includes('tool')) return <Wrench size={24} aria-hidden="true" />;
+  if (t.includes('core')) return <Binary size={24} aria-hidden="true" />;
+  return <Layers size={24} aria-hidden="true" />;
+};
+
+function parseSkillItem(raw: string): ParsedSkill {
+  const match = raw.match(/^(.*?)\s*\[(Projects|Working|Tools)\]\s*$/i);
+  if (match) {
+    const rawTier = match[2].toLowerCase();
+    const tier: SkillTier =
+      rawTier === 'projects' ? 'Projects' : rawTier === 'working' ? 'Working' : 'Tools';
+    return { label: match[1].trim(), tier };
+  }
+  return { label: raw.trim(), tier: 'Projects' };
+}
+
+const TIER_STYLES: Record<SkillTier, string> = {
+  Projects:
+    'bg-primary/15 text-foreground border-primary/30 hover:bg-primary hover:text-white',
+  Working:
+    'bg-secondary/10 text-secondary border-secondary/25 hover:bg-secondary/20',
+  Tools:
+    'bg-muted/80 text-muted-foreground border-white/10 hover:text-foreground hover:border-white/25',
 };
 
 export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) {
   if (!skillsData) return null;
 
-  // Robust parser for skills markdown
   const lines = skillsData.content.split('\n');
-  const categories: { title: string; skills: string[] }[] = [];
-  let currentCategory: { title: string; skills: string[] } | null = null;
+  const categories: { title: string; skills: ParsedSkill[] }[] = [];
+  let currentCategory: { title: string; skills: ParsedSkill[] } | null = null;
 
   lines.forEach((line: string) => {
     const trimmed = line.trim();
     if (trimmed.startsWith('#')) {
-      // Handle #, ##, ###
       currentCategory = { title: trimmed.replace(/^#+\s*/, ''), skills: [] };
       categories.push(currentCategory);
     } else if (trimmed.startsWith('-') || trimmed.startsWith('*')) {
-      const skill = trimmed.replace(/^[-*]\s*/, '');
+      const parsed = parseSkillItem(trimmed.replace(/^[-*]\s*/, ''));
       if (currentCategory) {
-        currentCategory.skills.push(skill);
+        currentCategory.skills.push(parsed);
       } else {
-        // Fallback if no heading was provided
-        currentCategory = { title: 'General Skills', skills: [skill] };
+        currentCategory = { title: 'General Skills', skills: [parsed] };
         categories.push(currentCategory);
       }
     }
@@ -50,25 +74,38 @@ export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) 
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
+      transition: { staggerChildren: 0.08 },
+    },
   };
 
   const itemVariants = {
     hidden: { y: 20, opacity: 0 },
-    visible: { y: 0, opacity: 1 }
+    visible: { y: 0, opacity: 1 },
   };
 
   return (
-    <section id="skills" className="py-32 relative bg-card/30">
+    <section id="skills" className="py-28 lg:py-32 relative bg-card/30">
       <div className="section-container">
-        <SectionIntro 
-          label="Arsenal"
-          title="Technology Ecosystem"
-          subtitle="A comprehensive toolkit of languages, frameworks, and architectural patterns used to solve complex engineering problems."
+        <SectionIntro
+          label="Technical Stack"
+          title="Engineering Skills & Technologies"
+          subtitle="Verified technologies applied across full-stack projects, coursework, testing suites, and cloud deployments."
         />
 
-        <motion.div 
+        {/* Credibility Tier Legend (replaces artificial proficiency bars) */}
+        <div className="flex flex-wrap items-center justify-center gap-4 mb-12 text-xs font-semibold">
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/15 text-foreground border border-primary/30">
+            <span className="w-2 h-2 rounded-full bg-primary" /> Used in Projects
+          </span>
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/10 text-secondary border border-secondary/25">
+            <span className="w-2 h-2 rounded-full bg-secondary" /> Working Knowledge
+          </span>
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted/80 text-muted-foreground border border-white/10">
+            <span className="w-2 h-2 rounded-full bg-muted-foreground" /> Tools &amp; Platforms
+          </span>
+        </div>
+
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -76,19 +113,33 @@ export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) 
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr"
         >
           {categories.map((category, index) => (
-            <motion.div key={index} variants={itemVariants} className="glass-panel p-8 rounded-[2rem] group hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 relative overflow-hidden h-full flex flex-col">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors duration-500"></div>
-              
-              <div className="w-14 h-14 bg-background/50 rounded-2xl flex items-center justify-center mb-6 text-foreground group-hover:text-primary transition-colors border border-white/5">
+            <motion.div
+              key={index}
+              variants={itemVariants}
+              className="glass-panel p-8 rounded-[2rem] group hover:border-primary/50 transition-all duration-500 hover:-translate-y-1.5 relative overflow-hidden h-full flex flex-col"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors duration-500" />
+
+              <div className="w-12 h-12 bg-background/50 rounded-2xl flex items-center justify-center mb-5 text-primary border border-white/10">
                 {getCategoryIcon(category.title)}
               </div>
-              
-              <h3 className="text-2xl font-bold mb-6 text-foreground">{category.title}</h3>
-              
-              <div className="flex flex-wrap gap-3 relative z-10">
+
+              <h3 className="text-xl font-bold mb-5 text-foreground leading-snug">{category.title}</h3>
+
+              <div className="flex flex-wrap gap-2.5 relative z-10 mt-auto mb-auto pt-1">
                 {category.skills.map((skill, i) => (
-                  <span key={i} className="px-4 py-2 bg-muted/80 text-muted-foreground rounded-xl text-sm font-medium hover:bg-primary hover:text-white transition-all cursor-default shadow-sm border border-white/5">
-                    {skill}
+                  <span
+                    key={i}
+                    title={
+                      skill.tier === 'Projects'
+                        ? 'Applied in implemented projects'
+                        : skill.tier === 'Working'
+                          ? 'Working knowledge / coursework'
+                          : 'Developer tool or hosting platform'
+                    }
+                    className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-default border ${TIER_STYLES[skill.tier]}`}
+                  >
+                    {skill.label}
                   </span>
                 ))}
               </div>

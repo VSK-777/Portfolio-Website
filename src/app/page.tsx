@@ -9,14 +9,21 @@ import { Projects } from "@/components/sections/Projects";
 import { Achievements } from "@/components/sections/Achievements";
 import { ResumePreview } from "@/components/sections/ResumePreview";
 import { Contact } from "@/components/sections/Contact";
-import { getProfileData, getAllProjects, getAchievements, getSocialLinks } from "@/lib/content";
+import {
+  getProfileData,
+  getProfileStats,
+  getAllProjects,
+  getAchievements,
+  getSocialLinks,
+} from "@/lib/content";
 
 export default function Home() {
-  const personalInfo = getProfileData('Personal Information.md');
-  const aboutData = getProfileData('About Me.md');
-  const skillsData = getProfileData('Skills.md');
-  const expData = getProfileData('Experience.md');
-  const eduData = getProfileData('Education.md');
+  const personalInfo = getProfileData("Personal Information.md");
+  const aboutData = getProfileData("About Me.md");
+  const skillsData = getProfileData("Skills.md");
+  const expData = getProfileData("Experience.md");
+  const eduData = getProfileData("Education.md");
+  const stats = getProfileStats();
   const socialLinks = getSocialLinks();
   const achievements = getAchievements();
   const projects = getAllProjects();
@@ -25,14 +32,14 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <Navbar />
       <Hero personalInfo={personalInfo} />
-      <About aboutData={aboutData} />
+      <About aboutData={aboutData} stats={stats} />
       <Skills skillsData={skillsData} />
       <Experience expData={expData} />
-      <Education eduData={eduData} />
       <Projects projects={projects} />
+      <Education eduData={eduData} />
       <Achievements achievements={achievements} />
-      <ResumePreview />
-      <Contact links={socialLinks} />
+      <ResumePreview stats={stats} />
+      <Contact links={socialLinks} stats={stats} />
       <Footer />
     </main>
   );

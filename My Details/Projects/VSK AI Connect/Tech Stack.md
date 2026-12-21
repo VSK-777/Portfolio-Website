@@ -3,12 +3,12 @@ title: "Tech Stack"
 ---
 - Java 21
 - Spring Boot 4.1
-- Spring AI
-- Netty Socket.IO
-- Spring Security (JWT)
-- Groq Llama 3.3
+- Netty Socket.IO 2.0
+- Spring Security (Auth0 JWT)
+- Groq Llama 3.3 (REST)
+- Sliding Context Memory
 - PostgreSQL
-- React
+- React 19
 - Tailwind CSS
 - Axios
 - Docker

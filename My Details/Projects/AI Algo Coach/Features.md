@@ -1,7 +1,7 @@
 ---
 title: "Features"
 ---
-- **Interactive Analytics Dashboards:** Visualize Codeforces rating curves, topic radars, difficulty distributions, and activity heatmaps across 4 React 19 + Recharts views.
-- **Spring AI Mentorship:** Integrates Spring AI with Groq Llama 3.1 to generate tailored practice roadmaps from submission history.
-- **Fault-Tolerant Backend:** Combines Resilience4j circuit breakers/retries, Bucket4j rate limiting, and Caffeine caching for responsive external API pipelines.
-- **Security & Testing:** Enforces stateless JWT refresh rotation, OWASP HTML sanitization, Flyway migrations, Actuator/Prometheus metrics, and 8 JUnit + Testcontainers suites.
+- **4 Recharts Analytics Modules:** Rating progression curve, algorithmic topic radar, problem difficulty donut breakdown, and daily activity heatmap in React 19 + Vite (authenticated workspace).
+- **Fault-Tolerant Spring AI Mentorship:** Spring AI ChatClient generating structured 2-week roadmaps with Resilience4j @CircuitBreaker and @Retry fallback methods.
+- **Bucket4j & Login Rate Limiting:** Token-bucket AI throttling (10 req/min via Caffeine) plus brute-force login protection, Auth0 JWT tokens, and OWASP HTML sanitization.
+- **Migrations, Observability & Tests:** Flyway schema management on Neon PostgreSQL, Actuator/Prometheus endpoints, PMD checks, and 8 JUnit 5 / Testcontainers test suites.

@@ -7,11 +7,11 @@ title: "ArogyaMitra Tech Stack"
 - STOMP WebSockets
 - LangChain4j
 - Groq API (Whisper STT & LLM)
-- Python & FastAPI
-- Apache PDFBox
-- Supabase Storage
+- Supabase Storage (S3 SDK)
 - PostgreSQL
 - Bucket4j & Caffeine
-- React & TypeScript
+- Apache PDFBox
+- React 19 & TypeScript
 - Tailwind CSS
+- Python FastAPI (Team Service)
 - Docker

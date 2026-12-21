@@ -1,71 +1,71 @@
 ---
 title: "Skills"
 ---
-# Languages & Core CS
-- Java (OOP, Virtual Threads)
-- Python
-- SQL
-- Data Structures & Algorithms (DSA)
-- System Design
+# Programming Languages & Computer Science
+- Java [Projects]
+- SQL [Projects]
+- Python [Working]
+- Data Structures & Algorithms [Projects]
+- Object-Oriented Programming [Projects]
+- System Design Fundamentals [Working]
 
-# Backend Architecture
-- Spring Boot
-- Spring Security
-- Spring Data JPA
-- Hibernate
-- REST APIs
-- JWT Authentication
-- RBAC
-- STOMP WebSockets
-- Netty Socket.IO
-- Flyway
-- Resilience4j
-- Bucket4j
-- Caffeine
-- OpenAPI / Swagger
-- FastAPI
+# Backend Engineering
+- Java [Projects]
+- Spring Boot [Projects]
+- Spring Security [Projects]
+- Spring Data JPA [Projects]
+- Hibernate [Projects]
+- REST APIs [Projects]
+- JWT Authentication [Projects]
+- Role-Based Access Control [Projects]
+- Flyway [Projects]
+- WebSockets & Socket.IO [Projects]
+- Resilience4j [Projects]
+- Bucket4j [Projects]
+- Caffeine [Projects]
+- OpenAPI / Swagger [Tools]
 
-# Frontend & Web
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- HTML5
-- CSS3
-- Recharts
-- Axios
-- Responsive UI/UX Design
+# Frontend Engineering
+- React [Projects]
+- TypeScript [Projects]
+- JavaScript [Projects]
+- Vite [Projects]
+- Tailwind CSS [Projects]
+- HTML5 [Projects]
+- CSS3 [Projects]
+- Recharts [Projects]
+- Responsive UI Development [Projects]
 
-# Databases & Deployment
-- PostgreSQL
-- MySQL
-- H2
-- Supabase Storage
-- Neon
-- Docker
-- Docker Compose
-- Vercel
-- Render
+# Databases & Infrastructure
+- PostgreSQL [Projects]
+- MySQL [Projects]
+- H2 [Projects]
+- Neon [Tools]
+- Supabase Storage [Projects]
+- Docker [Tools]
+- Docker Compose [Tools]
+- Vercel [Tools]
+- Render [Tools]
 
-# AI / Generative AI & ML
-- Spring AI
-- LangChain4j
-- Groq API (Llama 3.1/3.3, Whisper STT)
-- Prompt Engineering
-- ML Foundations
-- Responsible AI
+# Generative AI & AI Application Development
+- Spring AI [Projects]
+- LangChain4j [Projects]
+- Groq API (Llama 3.1/3.3, Whisper) [Projects]
+- AI API Integration [Projects]
+- Prompt Engineering [Working]
+- Responsible AI Fundamentals [Working]
 
-# Testing, Observability & Tools
-- JUnit 5
-- Mockito
-- Testcontainers
-- Spring Boot Actuator
-- Prometheus / Micrometer
-- OWASP XSS Sanitizer
-- Git
-- GitHub
-- Maven
-- Postman
-- IntelliJ IDEA
-- VS Code
-- Linux
+# Testing, Monitoring & Development Tools
+- JUnit 5 [Projects]
+- Mockito [Working]
+- Testcontainers [Projects]
+- Spring Boot Actuator [Tools]
+- Prometheus / Micrometer [Tools]
+- OWASP HTML Sanitizer [Tools]
+- Git [Tools]
+- GitHub [Tools]
+- Maven [Tools]
+- Postman [Tools]
+- IntelliJ IDEA [Tools]
+- VS Code [Tools]
+- Linux [Working]

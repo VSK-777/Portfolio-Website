@@ -3,9 +3,9 @@ title: "Tech Stack"
 ---
 - Java 25 (Virtual Threads)
 - Spring Boot 4.1
-- Spring AI
+- Spring AI 2.0
 - Groq Llama 3.1
-- Spring Security (JWT)
+- Spring Security (Auth0 JWT)
 - Resilience4j
 - Bucket4j
 - Caffeine
@@ -13,6 +13,6 @@ title: "Tech Stack"
 - PostgreSQL (Neon)
 - Actuator & Prometheus
 - Testcontainers & JUnit 5
-- React 19
+- React 19 & Vite
 - Recharts
 - Docker

@@ -32,6 +32,9 @@ export function Lightbox({ isOpen, images, currentIndex, onClose, onNext, onPrev
   return (
     <AnimatePresence>
       <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={currentImage.caption || 'Achievement preview'}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}

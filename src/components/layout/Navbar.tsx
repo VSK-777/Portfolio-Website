@@ -4,48 +4,91 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 
+const NAV_ITEMS = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Education', href: '#education' },
+  { name: 'Achievements', href: '#achievements' },
+  { name: 'Resume', href: '#resume' },
+  { name: 'Contact', href: '#contact' },
+];
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Education', href: '#education' },
-    { name: 'Achievements', href: '#achievements' },
-    { name: 'Resume', href: '#resume' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  const [activeId, setActiveId] = useState<string>('home');
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const orderedIds = ['home', 'about', 'skills', 'experience', 'projects', 'education', 'achievements', 'resume', 'contact'];
+    const handleActiveSection = () => {
+      const marker = window.scrollY + 180;
+      let current = 'home';
+      for (const id of orderedIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= marker) {
+          current = id;
+        }
+      }
+      setActiveId(current);
+    };
+
+    handleActiveSection();
+    window.addEventListener('scroll', handleActiveSection, { passive: true });
+    return () => window.removeEventListener('scroll', handleActiveSection);
+  }, []);
+
   return (
-    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'glass-panel py-3' : 'bg-transparent py-5'}`}>
+    <header
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        isScrolled ? 'glass-panel py-3' : 'bg-transparent py-5'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <Link href="#home" className="text-xl font-bold tracking-tighter gradient-text">VSK</Link>
-        
+        <Link href="#home" aria-label="Vajjha Sai Krishna home" className="text-xl font-bold tracking-tighter gradient-text">
+          VSK
+        </Link>
+
         {/* Desktop Nav */}
-        <nav className="hidden md:flex gap-6" aria-label="Main Navigation">
-          {navItems.map((item) => (
-            <Link key={item.name} href={item.href} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-              {item.name}
-            </Link>
-          ))}
+        <nav className="hidden md:flex gap-5 lg:gap-6 items-center" aria-label="Main Navigation">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.href.slice(1);
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                aria-current={isActive ? 'location' : undefined}
+                className={`text-sm font-medium transition-colors relative py-1 ${
+                  isActive ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {item.name}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-primary to-secondary"
+                  />
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Mobile Toggle */}
-        <button 
-          className="md:hidden text-foreground" 
+        <button
+          type="button"
+          className="md:hidden text-foreground p-2 rounded-lg hover:bg-white/5"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-expanded={mobileMenuOpen}
-          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
           {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
         </button>
@@ -54,18 +97,28 @@ export function Navbar() {
       {/* Mobile Nav */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div 
+          <motion.nav
+            aria-label="Mobile Navigation"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className="absolute top-full left-0 w-full glass-panel flex flex-col items-center py-6 gap-4 md:hidden"
           >
-            {navItems.map((item) => (
-              <Link key={item.name} href={item.href} onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium text-foreground">
-                {item.name}
-              </Link>
-            ))}
-          </motion.div>
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.href.slice(1);
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`text-lg font-medium ${isActive ? 'text-primary font-bold' : 'text-foreground'}`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

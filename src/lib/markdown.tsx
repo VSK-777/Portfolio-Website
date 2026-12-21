@@ -3,25 +3,44 @@ import ReactMarkdown from 'react-markdown';
 import { motion } from 'framer-motion';
 
 const KEYWORDS = [
-  'AI Powered Java Full Stack', 'Java Full Stack Developer', 'AIAlgoCoach', 'AI Algo Coach', 'ArogyaMitra', 'VSK AI Connect',
-  '2,000+ problems', '250+ problems', 'ELITE + GOLD + TOPPER 1%', 'NPTEL Elite', 'CodeChef Diamond', 'Topper 1%'
+  'Java Full-Stack',
+  'AI Application Developer',
+  'AIAlgoCoach',
+  'ArogyaMitra',
+  'VSK AI Connect',
+  'VVIT Internal Hackathon',
+  'Top 39',
+  'Topper 1%',
+  '2,337 problems',
+  '263 problems',
+  'NPTEL Programming in Java',
+  'Spring Boot',
+  'Spring AI',
+  'LangChain4j',
 ];
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 export function highlightKeywords(text: string) {
   if (typeof text !== 'string') return text;
-  
-  // Sort keywords by length descending so longer phrases are matched first
+
   const sortedKeywords = [...KEYWORDS].sort((a, b) => b.length - a.length);
-  const regex = new RegExp(`(${sortedKeywords.join('|')})`, 'gi');
-  
+  const regex = new RegExp(`(${sortedKeywords.map(escapeRegExp).join('|')})`, 'gi');
+
   const parts = text.split(regex);
-  
+
   return (
     <>
       {parts.map((part, i) => {
-        const isKeyword = sortedKeywords.some(k => k.toLowerCase() === part.toLowerCase());
+        const isKeyword = sortedKeywords.some((k) => k.toLowerCase() === part.toLowerCase());
         if (isKeyword) {
-          return <span key={i} className="text-primary font-medium">{part}</span>;
+          return (
+            <span key={i} className="text-primary font-medium">
+              {part}
+            </span>
+          );
         }
         return <span key={i}>{part}</span>;
       })}
@@ -29,19 +48,32 @@ export function highlightKeywords(text: string) {
   );
 }
 
-export function PremiumMarkdown({ content, className = '', compact = false }: { content: string, className?: string, compact?: boolean }) {
+export function PremiumMarkdown({
+  content,
+  className = '',
+  compact = false,
+}: {
+  content: string;
+  className?: string;
+  compact?: boolean;
+}) {
   return (
-    <div className={`prose prose-invert max-w-[65ch] mx-auto ${compact ? 'prose-sm md:prose-base prose-p:leading-relaxed prose-p:mb-3 prose-li:leading-relaxed prose-li:mb-1.5' : 'prose-lg prose-p:leading-loose prose-p:mb-8 prose-li:leading-loose prose-li:mb-4'} prose-p:text-muted-foreground prose-li:text-muted-foreground prose-headings:text-foreground prose-a:text-primary hover:prose-a:text-primary/80 prose-strong:text-foreground ${className}`}>
+    <div
+      className={`prose prose-invert max-w-[65ch] mx-auto ${
+        compact
+          ? 'prose-sm md:prose-base prose-p:leading-relaxed prose-p:mb-3 prose-li:leading-relaxed prose-li:mb-1.5'
+          : 'prose-lg prose-p:leading-loose prose-p:mb-8 prose-li:leading-loose prose-li:mb-4'
+      } prose-p:text-muted-foreground prose-li:text-muted-foreground prose-headings:text-foreground prose-a:text-primary hover:prose-a:text-primary/80 prose-strong:text-foreground ${className}`}
+    >
       <ReactMarkdown
         components={{
           p: ({ children }) => {
-            // Flatten text children to apply highlighting
             const processChildren = (kids: React.ReactNode): React.ReactNode => {
               return React.Children.map(kids, (child): React.ReactNode => {
                 if (typeof child === 'string') return highlightKeywords(child);
                 if (React.isValidElement<{ children?: React.ReactNode }>(child) && child.props?.children) {
                   return React.cloneElement(child, {
-                    children: processChildren(child.props.children)
+                    children: processChildren(child.props.children),
                   });
                 }
                 return child;
@@ -53,24 +85,38 @@ export function PremiumMarkdown({ content, className = '', compact = false }: { 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className={`${compact ? 'mb-3 text-sm md:text-[15px] leading-relaxed' : 'mb-10 text-lg leading-loose'} text-muted-foreground/90 last:mb-0`}
+                className={`${
+                  compact ? 'mb-3 text-sm md:text-[15px] leading-relaxed' : 'mb-10 text-lg leading-loose'
+                } text-muted-foreground/90 last:mb-0`}
               >
                 {processChildren(children)}
               </motion.p>
             );
           },
-          h1: ({ children }) => <h1 className={`${compact ? 'text-2xl mb-3' : 'text-4xl md:text-5xl mb-6'} font-bold tracking-tight`}>{children}</h1>,
-          h2: ({ children }) => <h2 className={`${compact ? 'text-lg mb-2 mt-3' : 'text-3xl mb-4 mt-8'} font-bold tracking-tight`}>{children}</h2>,
-          h3: ({ children }) => <h3 className={`${compact ? 'text-base mb-2 mt-2' : 'text-2xl mb-4 mt-6'} font-bold tracking-tight`}>{children}</h3>,
+          h1: ({ children }) => (
+            <h1 className={`${compact ? 'text-2xl mb-3' : 'text-4xl md:text-5xl mb-6'} font-bold tracking-tight`}>
+              {children}
+            </h1>
+          ),
+          h2: ({ children }) => (
+            <h2 className={`${compact ? 'text-lg mb-2 mt-3' : 'text-3xl mb-4 mt-8'} font-bold tracking-tight`}>
+              {children}
+            </h2>
+          ),
+          h3: ({ children }) => (
+            <h3 className={`${compact ? 'text-base mb-2 mt-2' : 'text-2xl mb-4 mt-6'} font-bold tracking-tight`}>
+              {children}
+            </h3>
+          ),
           ul: ({ children }) => <ul className={`${compact ? 'space-y-1.5 mb-3' : 'space-y-3 mb-6'}`}>{children}</ul>,
           li: ({ children }) => {
             return (
-               <li className={`flex gap-3 ${compact ? 'text-sm md:text-[15px] leading-relaxed' : ''}`}>
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2.5 shrink-0" />
-                  <span className="flex-1">{children}</span>
-               </li>
+              <li className={`flex gap-3 ${compact ? 'text-sm md:text-[15px] leading-relaxed' : ''}`}>
+                <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2.5 shrink-0" />
+                <span className="flex-1">{children}</span>
+              </li>
             );
-          }
+          },
         }}
       >
         {content}

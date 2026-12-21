@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next';
 
+const DEFAULT_SITE_URL = 'https://vajjha-sai-krishna.vercel.app';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -7,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : process.env.VERCEL_URL
         ? `https://${process.env.VERCEL_URL}`
-        : 'http://localhost:3000');
+        : DEFAULT_SITE_URL);
 
   return [
     {
