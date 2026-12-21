@@ -34,8 +34,9 @@ export function ResumePreview() {
                   src="/portfolio-assets/VSK Resume Preview.png"
                   alt="Vajjha Sai Krishna Resume Preview"
                   fill
+                  quality={50}
                   className="object-cover object-top transition-all duration-500 blur-[2.5px] group-hover:blur-[4px]"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 92vw, 568px"
                 />
                 <div className="absolute inset-0 bg-slate-950/15 group-hover:bg-slate-950/35 transition-colors z-10 duration-500"></div>
 

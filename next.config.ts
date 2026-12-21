@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  images: {
+    qualities: [50, 75],
+    minimumCacheTTL: 2678400,
+  },
   async redirects() {
     return [
       {

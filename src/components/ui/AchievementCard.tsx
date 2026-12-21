@@ -51,11 +51,8 @@ export function AchievementCard({ achievement, onClickImage }: AchievementCardPr
           onClick={() => lightboxTarget && onClickImage(lightboxTarget, data.title, lightboxIsPdf)}
         >
           {cardImage ? (
-            <div className="relative w-full h-full group-hover:scale-105 transition-transform duration-500 overflow-hidden bg-black/40">
-               {/* Blurred ambient reflection behind certificate or medal */}
-               <Image src={cardImage} alt="" fill className="object-cover blur-xl opacity-50 scale-125 pointer-events-none" aria-hidden="true" />
-               {/* Crisp foreground certificate or medal preview */}
-               <Image src={cardImage} alt={data.title} fill className="object-contain relative z-10 p-2 drop-shadow-xl" sizes="(max-width: 768px) 100vw, 350px" />
+            <div className="relative w-full h-full group-hover:scale-105 transition-transform duration-500 overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(59,130,246,0.16),rgba(15,23,42,0.92))]">
+               <Image src={cardImage} alt={data.title} fill className="object-contain relative z-10 p-2 drop-shadow-xl" sizes="(max-width: 640px) 310px, 350px" />
             </div>
           ) : (
             <div className="relative w-full h-full group-hover:scale-105 transition-transform duration-500 bg-gradient-to-br from-primary/20 via-[#0B1120] to-blue-900/20 flex items-end justify-center px-5 pb-4 pt-10 overflow-hidden">

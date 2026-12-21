@@ -38,7 +38,7 @@ export function About({ aboutData }: { aboutData: MarkdownDocument | null }) {
                   alt="Vajjha Sai Krishna" 
                   fill 
                   className="object-cover transition-transform duration-1000 group-hover:scale-105" 
-                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  sizes="(max-width: 1024px) 92vw, 460px"
                 />
               </div>
             </div>
