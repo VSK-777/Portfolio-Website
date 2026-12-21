@@ -1,0 +1,15 @@
+---
+title: "Tech Stack"
+---
+- Java 21
+- Spring Boot 4.1
+- Spring AI
+- Netty Socket.IO
+- Spring Security (JWT)
+- Groq Llama 3.3
+- PostgreSQL
+- React
+- Tailwind CSS
+- Axios
+- Docker
+- Vercel & Render

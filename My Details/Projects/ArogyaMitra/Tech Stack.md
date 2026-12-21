@@ -1,0 +1,17 @@
+---
+title: "ArogyaMitra Tech Stack"
+---
+- Java 21
+- Spring Boot 3.3
+- Spring Security (JWT & RBAC)
+- STOMP WebSockets
+- LangChain4j
+- Groq API (Whisper STT & LLM)
+- Python & FastAPI
+- Apache PDFBox
+- Supabase Storage
+- PostgreSQL
+- Bucket4j & Caffeine
+- React & TypeScript
+- Tailwind CSS
+- Docker
