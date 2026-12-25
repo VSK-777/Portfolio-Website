@@ -36,18 +36,19 @@ export function Hero({
   const name = data.name || 'VAJJHA SAI KRISHNA';
   const title =
     data.title ||
-    'B.Tech Computer Science Engineering Student | Java Full Stack & AI Application Developer';
+    'Java Full Stack & AI Application Developer | B.Tech Computer Science Engineering Student';
   const tagline =
     data.tagline ||
-    'Building secure Java & Spring Boot REST APIs, React & TypeScript interfaces, PostgreSQL-backed systems, and practical Generative AI applications.';
+    'I build secure, scalable full-stack applications using Java and Spring Boot, develop modern React interfaces, and integrate Generative AI into practical software solutions.';
   const availability =
     data.availability || 'Open to Java Full Stack Internships';
-  const location = data.location || 'Mangalagiri, A.P., India';
+  const location = data.location || 'Mangalagiri, Andhra Pradesh, India';
   const githubUrl = data.github || 'https://github.com/VSK-777';
   const linkedinUrl = data.linkedin || 'https://www.linkedin.com/in/vajjha-sai-krishna';
   const titleParts = title.split(/\s*\|\s*/);
-  const primaryRole = titleParts[0] || 'B.Tech Computer Science Engineering Student';
-  const secondaryRole = titleParts.slice(1).join(' · ') || 'Java Full Stack & AI Application Developer';
+  const primaryRole = titleParts[0] || 'Java Full Stack & AI Application Developer';
+  const academicSubtitle =
+    titleParts.slice(1).join(' · ') || 'B.Tech Computer Science Engineering Student';
 
   return (
     <section
@@ -83,39 +84,43 @@ export function Hero({
               id="availability-badge"
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] text-xs font-semibold tracking-wide mb-7 sm:mb-9 lg:-mt-4 lg:-translate-y-[13px] transition-colors relative z-20 max-w-full"
+              className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] text-xs font-semibold tracking-wide mb-5 sm:mb-6 transition-colors relative z-20 max-w-full"
             >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
               </span>
-              <span className="leading-snug">{availability}</span>
+              <span className="leading-snug text-foreground">{availability}</span>
             </motion.div>
 
             <motion.h1
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="text-3xl sm:text-5xl md:text-6xl lg:text-[3.2rem] xl:text-[4rem] font-bold mb-4 sm:mb-5 tracking-tighter leading-[1.08] text-foreground break-words w-full"
+              className="text-3xl sm:text-5xl md:text-6xl lg:text-[3.25rem] xl:text-[3.85rem] font-bold mb-3.5 sm:mb-4 tracking-tighter leading-[1.08] text-foreground break-words w-full"
             >
               {name}
             </motion.h1>
 
-            <motion.p
+            <motion.div
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="text-base md:text-lg xl:text-xl text-blue-400 font-medium mb-5 flex items-start gap-3 tracking-wide"
+              className="mb-4 sm:mb-5 flex items-start gap-3"
             >
-              <Terminal className="text-blue-400/80 shrink-0 mt-1" size={20} aria-hidden="true" />
-              <span className="flex flex-col leading-snug">
-                <span>{primaryRole}</span>
-                <span>{secondaryRole}</span>
-              </span>
-            </motion.p>
+              <Terminal className="text-blue-400 shrink-0 mt-1" size={20} aria-hidden="true" />
+              <div className="flex flex-col gap-0.5">
+                <p className="text-lg sm:text-xl md:text-[1.35rem] text-blue-400 font-semibold leading-snug tracking-tight">
+                  {primaryRole}
+                </p>
+                <p className="text-sm sm:text-base text-slate-300 font-medium leading-snug">
+                  {academicSubtitle}
+                </p>
+              </div>
+            </motion.div>
 
             <motion.p
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="text-base md:text-lg mb-6 text-muted-foreground leading-relaxed max-w-2xl font-normal"
+              className="text-base md:text-[1.0625rem] mb-6 text-slate-300 leading-relaxed max-w-[60ch] font-normal"
             >
               {tagline}
             </motion.p>
@@ -125,12 +130,12 @@ export function Hero({
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               aria-label="Primary technologies"
-              className="flex flex-wrap gap-2 mb-10 sm:mb-14 w-full"
+              className="flex flex-wrap gap-2 mb-7 sm:mb-8 max-w-xl w-full"
             >
               {PRIMARY_TECH.map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-foreground/85"
+                  className="px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/15 text-xs font-medium text-slate-200"
                 >
                   {tech}
                 </span>
@@ -138,7 +143,7 @@ export function Hero({
             </motion.div>
 
             {/* Accessible Hero CTA Hierarchy */}
-            <div className="flex flex-col items-start gap-4 w-full lg:translate-y-[40px]">
+            <div className="flex flex-col items-start gap-4 w-full">
               <motion.div
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
@@ -146,20 +151,20 @@ export function Hero({
               >
                 <Link
                   href="#projects"
-                  className="h-11 sm:h-12 px-5 sm:px-6 bg-primary text-primary-foreground rounded-2xl font-bold hover:bg-primary/90 transition-all duration-300 hover:shadow-[0_12px_40px_rgba(59,130,246,0.35)] text-center inline-flex items-center justify-center gap-2 text-sm md:text-base"
+                  className="h-12 px-6 sm:px-7 bg-primary text-primary-foreground rounded-2xl font-bold hover:bg-blue-500 transition-all duration-300 shadow-[0_8px_28px_rgba(37,99,235,0.4)] hover:shadow-[0_12px_36px_rgba(37,99,235,0.55)] text-center inline-flex items-center justify-center gap-2 text-sm md:text-base"
                 >
                   <Sparkles size={17} aria-hidden="true" /> View Projects
                 </Link>
                 <a
                   href="/portfolio-assets/VSK%20Resume.pdf"
                   download="Vajjha_Sai_Krishna_Resume.pdf"
-                  className="h-11 sm:h-12 px-5 sm:px-6 glass-panel rounded-2xl font-bold hover:bg-white/10 transition-all duration-300 border border-secondary/35 text-secondary inline-flex items-center justify-center gap-2 text-sm md:text-base"
+                  className="h-11 sm:h-12 px-5 bg-white/[0.04] hover:bg-white/[0.09] rounded-2xl font-semibold transition-all duration-300 border border-secondary/40 text-secondary inline-flex items-center justify-center gap-2 text-sm md:text-base"
                 >
                   <Download size={17} aria-hidden="true" /> Download Resume
                 </a>
                 <Link
                   href="#contact"
-                  className="h-11 sm:h-12 px-5 sm:px-6 glass-panel rounded-2xl font-bold hover:bg-white/10 transition-all duration-300 border border-white/10 inline-flex items-center justify-center gap-2 text-sm md:text-base text-foreground"
+                  className="h-11 sm:h-12 px-5 bg-white/[0.04] hover:bg-white/[0.09] rounded-2xl font-semibold transition-all duration-300 border border-white/15 inline-flex items-center justify-center gap-2 text-sm md:text-base text-foreground"
                 >
                   <Mail size={17} aria-hidden="true" /> Contact Me
                 </Link>
