@@ -23,11 +23,11 @@ title: "Skills"
 - Role-Based Access Control [Projects]
 - Resilience4j [Projects]
 - WebSockets & Socket.IO [Projects]
+- Testcontainers [Projects]
+- OWASP Java HTML Sanitizer [Tools]
 - JUnit 5 [Projects]
 - Mockito [Working]
-- Testcontainers [Projects]
 - System Design Fundamentals [Working]
-- OWASP Java HTML Sanitizer [Tools]
 
 # Frontend Development
 - React [Projects]
