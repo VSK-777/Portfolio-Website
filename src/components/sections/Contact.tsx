@@ -360,12 +360,12 @@ export function Contact({
                   />
                 </div>
 
-                <div className="flex flex-col items-center justify-center gap-3 pt-1 lg:pb-5">
+                <div className="flex flex-col items-center justify-center gap-3 pt-1 lg:pb-5 lg:translate-x-[27px] lg:translate-y-[22px]">
                   <button
                     type="submit"
                     disabled={status === 'sending'}
                     aria-busy={status === 'sending'}
-                    className="lg:translate-x-[27px] lg:translate-y-[22px] px-8 py-3.5 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2 shrink-0 whitespace-nowrap cursor-pointer"
+                    className="px-8 py-3.5 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2 shrink-0 whitespace-nowrap cursor-pointer"
                   >
                     {status === 'sending' ? (
                       <>
