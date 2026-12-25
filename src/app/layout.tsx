@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     "Spring AI",
     "LangChain4j",
     "React",
-    "TypeScript",
     "PostgreSQL",
     "Software Engineering Portfolio",
   ],

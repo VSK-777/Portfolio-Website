@@ -11,7 +11,7 @@ title: "ArogyaMitra Tech Stack"
 - PostgreSQL
 - Bucket4j & Caffeine
 - Apache PDFBox
-- React 19 & TypeScript
+- React 19
 - Tailwind CSS
 - Python FastAPI (Team Service)
 - Docker

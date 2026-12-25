@@ -5,7 +5,6 @@ title: "Skills"
 - Java [Projects]
 - SQL [Projects]
 - Python [Working]
-- TypeScript [Projects]
 - JavaScript [Projects]
 - Data Structures & Algorithms [Projects]
 - Object-Oriented Programming [Projects]

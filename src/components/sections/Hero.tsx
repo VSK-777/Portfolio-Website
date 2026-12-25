@@ -12,7 +12,6 @@ const PRIMARY_TECH = [
   'Spring Data JPA / Hibernate',
   'REST APIs',
   'React',
-  'TypeScript',
   'PostgreSQL',
   'Docker',
   'Generative AI',

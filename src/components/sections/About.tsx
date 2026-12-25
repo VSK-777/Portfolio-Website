@@ -13,7 +13,7 @@ const CORE_TECHNOLOGIES = [
   'Spring Security',
   'Spring Data JPA',
   'React',
-  'TypeScript',
+  'JavaScript',
   'PostgreSQL',
   'Docker',
   'Spring AI',
