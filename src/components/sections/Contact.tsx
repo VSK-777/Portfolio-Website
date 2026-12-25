@@ -260,26 +260,24 @@ export function Contact({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
-            className="md:col-span-2 lg:col-span-3 glass-panel p-8 md:p-10 rounded-[2rem] relative overflow-hidden"
+            className="md:col-span-2 lg:col-span-3 glass-panel p-6 sm:p-8 rounded-[2rem] relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              <div className="lg:col-span-5 flex flex-col items-center text-center h-full">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="lg:col-span-5 flex flex-col items-center justify-center text-center gap-3">
                 <h3 className="text-2xl font-bold flex items-center justify-center gap-2.5">
                   <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary shrink-0">
                     <Send size={18} aria-hidden="true" />
                   </span>
                   Start a conversation
                 </h3>
-                <div className="my-auto py-6 flex flex-col items-center max-w-sm">
-                  <p className="text-muted-foreground leading-relaxed text-base">
-                    Have an exciting project, internship opportunity, or collaboration in mind? I&apos;d love to hear from you. Let&apos;s connect and build something meaningful together.
-                  </p>
-                </div>
+                <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-sm">
+                  Have an exciting project, internship opportunity, or collaboration in mind? I&apos;d love to hear from you. Let&apos;s connect and build something meaningful together.
+                </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="lg:col-span-7 flex flex-col gap-4 w-full" noValidate>
+              <form onSubmit={handleSubmit} className="lg:col-span-7 flex flex-col gap-3.5 w-full" noValidate>
                 {/* Honeypot field for bot protection */}
                 <div className="absolute -left-[9999px] opacity-0 pointer-events-none h-0 w-0 overflow-hidden" aria-hidden="true">
                   <label htmlFor="contact-website">Website</label>
@@ -362,25 +360,12 @@ export function Contact({
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <div className="flex-1 min-w-[200px]" aria-live="polite">
-                    {status === 'success' && (
-                      <p role="status" className="text-sm text-green-400 flex items-center gap-2 font-medium">
-                        <CheckCircle2 size={16} className="shrink-0" aria-hidden="true" /> {feedback}
-                      </p>
-                    )}
-                    {status === 'error' && (
-                      <p role="alert" className="text-sm text-amber-400 flex items-center gap-2 font-medium">
-                        <AlertCircle size={16} className="shrink-0" aria-hidden="true" /> {feedback}
-                      </p>
-                    )}
-                  </div>
-
+                <div className="flex flex-col items-center justify-center gap-3 pt-1">
                   <button
                     type="submit"
                     disabled={status === 'sending'}
                     aria-busy={status === 'sending'}
-                    className="px-8 py-3.5 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer"
+                    className="px-8 py-3.5 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2 shrink-0 whitespace-nowrap cursor-pointer"
                   >
                     {status === 'sending' ? (
                       <>
@@ -392,6 +377,19 @@ export function Contact({
                       </>
                     )}
                   </button>
+
+                  <div className="w-full text-center min-h-[20px]" aria-live="polite">
+                    {status === 'success' && (
+                      <p role="status" className="text-sm text-green-400 inline-flex items-center justify-center gap-2 font-medium">
+                        <CheckCircle2 size={16} className="shrink-0" aria-hidden="true" /> {feedback}
+                      </p>
+                    )}
+                    {status === 'error' && (
+                      <p role="alert" className="text-sm text-amber-400 inline-flex items-center justify-center gap-2 font-medium">
+                        <AlertCircle size={16} className="shrink-0" aria-hidden="true" /> {feedback}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </form>
             </div>
