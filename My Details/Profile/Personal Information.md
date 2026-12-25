@@ -7,6 +7,6 @@ phone: "+91 9490500730"
 linkedin: "https://www.linkedin.com/in/vajjha-sai-krishna"
 github: "https://github.com/VSK-777"
 location: "Mangalagiri, A.P., India"
-availability: "Seeking Java Full Stack, SDE, Backend & AI Application Developer Internships / Roles"
+availability: "Open to Java Full Stack Internships"
 ---
 <!-- Personal Information configuration -->

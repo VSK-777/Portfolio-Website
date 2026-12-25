@@ -39,8 +39,7 @@ export function Hero({
     data.tagline ||
     'Building secure Java & Spring Boot REST APIs, React & TypeScript interfaces, PostgreSQL-backed systems, and practical Generative AI applications.';
   const availability =
-    data.availability ||
-    'Seeking Java Full Stack, SDE, Backend & AI Application Developer Internships / Roles';
+    data.availability || 'Open to Java Full Stack Internships';
   const githubUrl = data.github || 'https://github.com/VSK-777';
 
   return (
