@@ -264,8 +264,8 @@ export function Contact({
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div className="lg:col-span-5 flex flex-col items-center justify-center text-center gap-3">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              <div className="lg:col-span-5 flex flex-col items-center justify-start text-center gap-3 lg:pt-1">
                 <h3 className="text-2xl font-bold flex items-center justify-center gap-2.5">
                   <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary shrink-0">
                     <Send size={18} aria-hidden="true" />
