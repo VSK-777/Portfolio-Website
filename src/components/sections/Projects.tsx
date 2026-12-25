@@ -1,5 +1,5 @@
 "use client";
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -87,6 +87,9 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
   const [showAllTech, setShowAllTech] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const wheelLockRef = useRef<number>(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const orderedProjects = useMemo(() => {
     if (!projects) return [];
@@ -118,19 +121,78 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
     [activeProject]
   );
 
+  const goToIndex = useCallback(
+    (nextIdx: number, dir?: number) => {
+      const total = orderedProjects.length;
+      if (total === 0) return;
+      const normalized = ((nextIdx % total) + total) % total;
+      setDirection(dir ?? (normalized > safeIndex ? 1 : -1));
+      setActiveIndex(normalized);
+      setViewTab('preview');
+      setShowAllTech(false);
+    },
+    [orderedProjects.length, safeIndex]
+  );
+
+  const handlePrev = useCallback(() => goToIndex(safeIndex - 1, -1), [goToIndex, safeIndex]);
+  const handleNext = useCallback(() => goToIndex(safeIndex + 1, 1), [goToIndex, safeIndex]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (selectedProject || lightboxImage) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const isVisible = rect.top < window.innerHeight * 0.75 && rect.bottom > window.innerHeight * 0.25;
+      if (!isVisible) return;
+
+      e.preventDefault();
+      if (e.key === 'ArrowLeft') handlePrev();
+      else handleNext();
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleNext, handlePrev, lightboxImage, selectedProject]);
+
   if (!orderedProjects || orderedProjects.length === 0 || !activeProject) return null;
 
-  const goToIndex = (nextIdx: number, dir?: number) => {
-    const total = orderedProjects.length;
-    const normalized = ((nextIdx % total) + total) % total;
-    setDirection(dir ?? (normalized > safeIndex ? 1 : -1));
-    setActiveIndex(normalized);
-    setViewTab('preview');
-    setShowAllTech(false);
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 30) return;
+    const now = Date.now();
+    if (now - wheelLockRef.current < 450) return;
+    wheelLockRef.current = now;
+    if (e.deltaX > 0) handleNext();
+    else handlePrev();
   };
 
-  const handlePrev = () => goToIndex(safeIndex - 1, -1);
-  const handleNext = () => goToIndex(safeIndex + 1, 1);
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStartRef.current || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+    const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 48) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+    }
+  };
 
   const meta = activeProject.description.data;
   const title = String(meta.title || activeProject.name);
@@ -149,6 +211,7 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
       className="py-20 lg:py-24 relative"
       aria-roledescription="carousel"
@@ -186,8 +249,13 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
           })}
         </div>
 
-        {/* Full-Width Project Slide */}
-        <div className="relative">
+        {/* Full-Width Project Slide (supports side-scroll, touch swipe, and ArrowLeft/ArrowRight keys) */}
+        <div
+          className="relative"
+          onWheel={handleWheel}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <AnimatePresence mode="wait" initial={false}>
             <motion.article
               key={activeProject.name}
