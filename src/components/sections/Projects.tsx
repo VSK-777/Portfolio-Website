@@ -1,11 +1,13 @@
 "use client";
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink,
   Layers,
   Maximize2,
@@ -75,252 +77,14 @@ function parseTechList(content?: string) {
     .filter(Boolean);
 }
 
-interface ProjectCardProps {
-  project: ProjectItem;
-  index: number;
-  onExplore: (project: ProjectItem) => void;
-  onPreviewImage: (src: string, alt: string) => void;
-}
-
-function ProjectCard({ project, index, onExplore, onPreviewImage }: ProjectCardProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const hasScreenshots = Boolean(project.screenshots && project.screenshots.length > 0);
-  const [viewTab, setViewTab] = useState<'preview' | 'architecture'>(
-    hasScreenshots ? 'preview' : 'architecture'
-  );
-  const [showAllTech, setShowAllTech] = useState(false);
-
-  const meta = project.description.data;
-  const title = String(meta.title || project.name);
-  const category = String(meta.category || 'Software Engineering');
-  const status = meta.status ? String(meta.status) : '';
-  const shortDesc = String(meta.short_description || '');
-  const architecture = Array.isArray(meta.architecture) ? meta.architecture : [];
-  const activeShot = hasScreenshots ? project.screenshots[0] : null;
-  const techList = useMemo(() => parseTechList(project.techStack?.content), [project.techStack?.content]);
-  const features = useMemo(() => parseFeatureBullets(project.features?.content), [project.features?.content]);
-
-  const visibleTechCount = 6;
-  const displayedTech = showAllTech ? techList : techList.slice(0, visibleTechCount);
-  const hiddenTechCount = Math.max(0, techList.length - visibleTechCount);
-
-  return (
-    <motion.article
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.4, delay: index * 0.08 }}
-      className="group relative flex flex-col justify-between h-full rounded-2xl bg-[#0B1120]/90 border border-white/10 hover:border-blue-500/40 transition-all duration-300 hover:-translate-y-1 shadow-[0_8px_30px_rgba(2,6,23,0.45)] p-5 sm:p-6"
-    >
-      <div className="flex flex-col gap-4 flex-1">
-        {/* A. Project Identity */}
-        <div className="flex flex-col gap-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-400">
-              <Layers size={12} aria-hidden="true" />
-              {category}
-            </span>
-            {status && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 text-[11px] font-medium border border-cyan-500/20">
-                <CheckCircle2 size={11} aria-hidden="true" />
-                {status}
-              </span>
-            )}
-          </div>
-
-          <div>
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mb-1.5">
-              {title}
-            </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
-              {shortDesc}
-            </p>
-          </div>
-        </div>
-
-        {/* B. Preview & Architecture Switcher */}
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2">
-            <div
-              className="inline-flex items-center gap-1 bg-white/[0.04] p-1 rounded-lg border border-white/10 text-[11px] font-semibold"
-              role="tablist"
-              aria-label={`${title} view mode`}
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewTab === 'preview'}
-                onClick={() => setViewTab('preview')}
-                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                  viewTab === 'preview'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Preview
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewTab === 'architecture'}
-                onClick={() => setViewTab('architecture')}
-                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                  viewTab === 'architecture'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Architecture Flow
-              </button>
-            </div>
-
-            {viewTab === 'preview' && activeShot && (
-              <button
-                type="button"
-                onClick={() => onPreviewImage(activeShot.src, `${title} — ${activeShot.label}`)}
-                aria-label={`Enlarge ${title} screenshot`}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-cyan-300 transition-colors cursor-pointer"
-              >
-                <Maximize2 size={12} aria-hidden="true" />
-                <span>Zoom</span>
-              </button>
-            )}
-          </div>
-
-          <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-white/10 bg-[#060A13]">
-            {viewTab === 'preview' && activeShot ? (
-              <button
-                type="button"
-                onClick={() => onPreviewImage(activeShot.src, `${title} — ${activeShot.label}`)}
-                aria-label={`Open full preview for ${title}`}
-                className="relative w-full h-full block group/shot cursor-zoom-in text-left"
-              >
-                <Image
-                  src={activeShot.src}
-                  alt={`${title} — ${activeShot.label}`}
-                  fill
-                  className="object-contain object-center transition-transform duration-300 group-hover/shot:scale-[1.02]"
-                  sizes="(max-width: 768px) 92vw, (max-width: 1280px) 45vw, 380px"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-3 py-2 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-medium text-white/90 truncate">
-                    {activeShot.label}
-                  </span>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 shrink-0">
-                    Click to expand
-                  </span>
-                </div>
-              </button>
-            ) : (
-              <ProjectArchitecture layers={architecture} projectName={title} compact />
-            )}
-          </div>
-        </div>
-
-        {/* C. Engineering Highlights (Top 3) */}
-        {features.length > 0 && (
-          <div className="space-y-2 pt-1">
-            <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Sparkles size={12} className="text-cyan-400" aria-hidden="true" />
-              Engineering Highlights
-            </h4>
-            <ul className="space-y-1.5 text-xs text-muted-foreground">
-              {features.slice(0, 3).map((feat, fIdx) => (
-                <li key={fIdx} className="flex items-start gap-2 leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/80 mt-1.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    <strong className="text-foreground/95 font-semibold">{feat.title}:</strong>{' '}
-                    {feat.desc}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {/* D. Compact Technology Stack */}
-        {techList.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-1 mt-auto">
-            {displayedTech.map((tech, tIdx) => (
-              <span
-                key={tIdx}
-                className="px-2.5 py-1 bg-white/[0.03] hover:bg-white/[0.07] text-foreground/90 rounded-md text-[11px] font-medium border border-white/10 transition-colors"
-              >
-                {tech}
-              </span>
-            ))}
-            {hiddenTechCount > 0 && (
-              <button
-                type="button"
-                onClick={() => setShowAllTech((prev) => !prev)}
-                aria-expanded={showAllTech}
-                className="px-2.5 py-1 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 rounded-md text-[11px] font-semibold border border-blue-500/25 transition-colors cursor-pointer"
-              >
-                {showAllTech ? 'Show less' : `+${hiddenTechCount} more`}
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* E. Project Actions */}
-      <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={() => onExplore(project)}
-          aria-label={`Explore engineering details for ${title}`}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors cursor-pointer"
-        >
-          <span>Explore Project</span>
-          <ArrowRight size={13} aria-hidden="true" />
-        </button>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {meta.github && (
-            <a
-              href={String(meta.github)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${title} GitHub repository`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-medium text-foreground transition-colors"
-            >
-              <GithubIcon size={13} />
-              <span>GitHub</span>
-            </a>
-          )}
-          {meta.demo && (
-            <a
-              href={String(meta.demo)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${title} Live Demo`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/25 text-xs font-medium text-cyan-300 transition-colors"
-            >
-              <ExternalLink size={12} aria-hidden="true" />
-              <span>Live Demo</span>
-            </a>
-          )}
-          {meta.docs && (
-            <a
-              href={String(meta.docs)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${title} Documentation`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <BookOpen size={12} aria-hidden="true" />
-              <span>Docs</span>
-            </a>
-          )}
-        </div>
-      </div>
-    </motion.article>
-  );
-}
-
 const PRIORITY_PROJECT_ORDER = ['ArogyaMitra', 'AI Algo Coach', 'VSK AI Connect'];
 
 export function Projects({ projects }: { projects: ProjectItem[] }) {
+  const prefersReducedMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [viewTab, setViewTab] = useState<'preview' | 'architecture'>('preview');
+  const [showAllTech, setShowAllTech] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
 
@@ -336,15 +100,60 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
     });
   }, [projects]);
 
+  const safeIndex = orderedProjects.length > 0 ? activeIndex % orderedProjects.length : 0;
+  const activeProject = orderedProjects[safeIndex] ?? null;
+
   const selectedTechList = useMemo(
     () => parseTechList(selectedProject?.techStack?.content),
     [selectedProject]
   );
 
-  if (!orderedProjects || orderedProjects.length === 0) return null;
+  const activeTechList = useMemo(
+    () => parseTechList(activeProject?.techStack?.content),
+    [activeProject]
+  );
+
+  const activeFeatures = useMemo(
+    () => parseFeatureBullets(activeProject?.features?.content),
+    [activeProject]
+  );
+
+  if (!orderedProjects || orderedProjects.length === 0 || !activeProject) return null;
+
+  const goToIndex = (nextIdx: number, dir?: number) => {
+    const total = orderedProjects.length;
+    const normalized = ((nextIdx % total) + total) % total;
+    setDirection(dir ?? (normalized > safeIndex ? 1 : -1));
+    setActiveIndex(normalized);
+    setViewTab('preview');
+    setShowAllTech(false);
+  };
+
+  const handlePrev = () => goToIndex(safeIndex - 1, -1);
+  const handleNext = () => goToIndex(safeIndex + 1, 1);
+
+  const meta = activeProject.description.data;
+  const title = String(meta.title || activeProject.name);
+  const category = String(meta.category || 'Software Engineering');
+  const status = meta.status ? String(meta.status) : '';
+  const shortDesc = String(meta.short_description || '');
+  const problem = meta.problem ? String(meta.problem) : '';
+  const contribution = meta.contribution ? String(meta.contribution) : '';
+  const architecture = Array.isArray(meta.architecture) ? meta.architecture : [];
+  const hasScreenshots = Boolean(activeProject.screenshots && activeProject.screenshots.length > 0);
+  const activeShot = hasScreenshots ? activeProject.screenshots[0] : null;
+
+  const visibleTechCount = 8;
+  const displayedTech = showAllTech ? activeTechList : activeTechList.slice(0, visibleTechCount);
+  const hiddenTechCount = Math.max(0, activeTechList.length - visibleTechCount);
 
   return (
-    <section id="projects" className="py-24 lg:py-32 relative">
+    <section
+      id="projects"
+      className="py-20 lg:py-24 relative"
+      aria-roledescription="carousel"
+      aria-label="Featured engineering projects"
+    >
       <div className="section-container">
         <SectionIntro
           label="Featured Work"
@@ -352,21 +161,335 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
           subtitle="Engineering real-world applications through Java Full-Stack development, backend architecture, real-time systems and practical AI integration."
         />
 
-        <div
-          aria-hidden="true"
-          className="h-px w-full max-w-2xl mx-auto bg-gradient-to-r from-transparent via-blue-500/30 to-transparent -mt-6 mb-12"
-        />
+        {/* Top Slide Selector + < > Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-4 -mt-4 mb-6">
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select project slide">
+            {orderedProjects.map((proj, idx) => {
+              const projTitle = String(proj.description.data.title || proj.name);
+              const isActive = idx === safeIndex;
+              return (
+                <button
+                  key={proj.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => goToIndex(idx)}
+                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border inline-flex items-center gap-2 ${
+                    isActive
+                      ? 'bg-blue-600 text-white border-blue-500 shadow-[0_6px_20px_rgba(37,99,235,0.3)]'
+                      : 'bg-white/[0.03] text-muted-foreground hover:text-foreground border-white/10 hover:border-white/20'
+                  }`}
+                >
+                  <span className="font-mono text-[11px] opacity-75">0{idx + 1}</span>
+                  <span>{projTitle}</span>
+                </button>
+              );
+            })}
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
-          {orderedProjects.map((project, index) => (
-            <ProjectCard
-              key={project.name}
-              project={project}
-              index={index}
-              onExplore={setSelectedProject}
-              onPreviewImage={(src, alt) => setLightboxImage({ src, alt })}
-            />
-          ))}
+          <div className="flex items-center gap-2.5 ml-auto">
+            <span className="text-xs font-mono text-muted-foreground mr-1">
+              {safeIndex + 1} / {orderedProjects.length}
+            </span>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous project"
+              className="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-blue-600/20 border border-white/15 hover:border-blue-500/40 text-foreground flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next project"
+              className="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-blue-600/20 border border-white/15 hover:border-blue-500/40 text-foreground flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Full-Width Project Slide */}
+        <div className="relative">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.article
+              key={activeProject.name}
+              initial={prefersReducedMotion ? false : { opacity: 0, x: direction * 36 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: direction * -36 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl sm:rounded-3xl bg-[#0B1120]/95 border border-white/10 shadow-[0_16px_50px_rgba(2,6,23,0.55)] p-5 sm:p-7 lg:p-8"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                {/* Left Column: Preview / Architecture Flow + Primary Actions */}
+                <div className="lg:col-span-5 flex flex-col gap-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div
+                      className="inline-flex items-center gap-1 bg-white/[0.04] p-1 rounded-lg border border-white/10 text-xs font-semibold"
+                      role="tablist"
+                      aria-label={`${title} view mode`}
+                    >
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={viewTab === 'preview'}
+                        onClick={() => setViewTab('preview')}
+                        className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                          viewTab === 'preview'
+                            ? 'bg-blue-600 text-white'
+                            : 'text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        Preview
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={viewTab === 'architecture'}
+                        onClick={() => setViewTab('architecture')}
+                        className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                          viewTab === 'architecture'
+                            ? 'bg-blue-600 text-white'
+                            : 'text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        Architecture Flow
+                      </button>
+                    </div>
+
+                    {viewTab === 'preview' && activeShot && (
+                      <button
+                        type="button"
+                        onClick={() => onPreviewClick(activeShot.src, `${title} — ${activeShot.label}`, setLightboxImage)}
+                        aria-label={`Enlarge ${title} screenshot`}
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-cyan-300 transition-colors cursor-pointer"
+                      >
+                        <Maximize2 size={13} aria-hidden="true" />
+                        <span>Zoom</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-white/10 bg-[#060A13]">
+                    {viewTab === 'preview' && activeShot ? (
+                      <button
+                        type="button"
+                        onClick={() => setLightboxImage({ src: activeShot.src, alt: `${title} — ${activeShot.label}` })}
+                        aria-label={`Open full preview for ${title}`}
+                        className="relative w-full h-full block group/shot cursor-zoom-in text-left"
+                      >
+                        <Image
+                          src={activeShot.src}
+                          alt={`${title} — ${activeShot.label}`}
+                          fill
+                          className="object-contain object-center transition-transform duration-300 group-hover/shot:scale-[1.02]"
+                          sizes="(max-width: 1024px) 92vw, 480px"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-3.5 py-2.5 flex items-center justify-between gap-2">
+                          <span className="text-xs font-medium text-white/90 truncate">
+                            {activeShot.label}
+                          </span>
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 shrink-0">
+                            Click to expand
+                          </span>
+                        </div>
+                      </button>
+                    ) : (
+                      <ProjectArchitecture layers={architecture} projectName={title} />
+                    )}
+                  </div>
+
+                  {/* Action Links */}
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(activeProject)}
+                      aria-label={`Explore full engineering details for ${title}`}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      <span>Explore Project</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </button>
+
+                    {meta.github && (
+                      <a
+                        href={String(meta.github)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${title} GitHub repository`}
+                        className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs sm:text-sm font-medium text-foreground transition-colors"
+                      >
+                        <GithubIcon size={14} />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+
+                    {meta.demo && (
+                      <a
+                        href={String(meta.demo)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${title} Live Demo`}
+                        className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/25 text-xs sm:text-sm font-medium text-cyan-300 transition-colors"
+                      >
+                        <ExternalLink size={13} aria-hidden="true" />
+                        <span>Live Demo</span>
+                      </a>
+                    )}
+
+                    {meta.docs && (
+                      <a
+                        href={String(meta.docs)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${title} Documentation`}
+                        className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        <BookOpen size={13} aria-hidden="true" />
+                        <span>Docs</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                {/* Right Column: Detailed Engineering Overview */}
+                <div className="lg:col-span-7 flex flex-col gap-4">
+                  {/* Identity & Status */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-400">
+                      <Layers size={13} aria-hidden="true" />
+                      {category}
+                    </span>
+                    {status && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-300 text-xs font-medium border border-cyan-500/20">
+                        <CheckCircle2 size={12} aria-hidden="true" />
+                        {status}
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-2">
+                      {title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                      {shortDesc}
+                    </p>
+                  </div>
+
+                  {/* Problem & My Engineering Contribution */}
+                  {(problem || contribution) && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                      {problem && (
+                        <div className="p-3.5 rounded-xl bg-white/[0.025] border border-white/10">
+                          <span className="font-semibold text-foreground uppercase tracking-wider text-[10px] block mb-1">
+                            Problem Statement
+                          </span>
+                          <p className="text-muted-foreground leading-relaxed">{problem}</p>
+                        </div>
+                      )}
+                      {contribution && (
+                        <div className="p-3.5 rounded-xl bg-blue-500/[0.05] border border-blue-500/20">
+                          <span className="font-semibold text-blue-300 uppercase tracking-wider text-[10px] block mb-1">
+                            My Engineering Contribution
+                          </span>
+                          <p className="text-muted-foreground leading-relaxed">{contribution}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Top 3 Engineering Highlights */}
+                  {activeFeatures.length > 0 && (
+                    <div className="space-y-2">
+                      <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                        <Sparkles size={12} className="text-cyan-400" aria-hidden="true" />
+                        Key Engineering Highlights
+                      </h4>
+                      <ul className="space-y-1.5 text-xs sm:text-[13px] text-muted-foreground">
+                        {activeFeatures.slice(0, 3).map((feat, fIdx) => (
+                          <li key={fIdx} className="flex items-start gap-2 leading-relaxed">
+                            <span
+                              className="w-1.5 h-1.5 rounded-full bg-cyan-400/80 mt-2 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              <strong className="text-foreground/95 font-semibold">{feat.title}:</strong>{' '}
+                              {feat.desc}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Technology Stack */}
+                  {activeTechList.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {displayedTech.map((tech, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-2.5 py-1 bg-white/[0.03] hover:bg-white/[0.07] text-foreground/90 rounded-md text-xs font-medium border border-white/10 transition-colors"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {hiddenTechCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setShowAllTech((prev) => !prev)}
+                          aria-expanded={showAllTech}
+                          className="px-2.5 py-1 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 rounded-md text-xs font-semibold border border-blue-500/25 transition-colors cursor-pointer"
+                        >
+                          {showAllTech ? 'Show less' : `+${hiddenTechCount} more`}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </motion.article>
+          </AnimatePresence>
+        </div>
+
+        {/* Bottom Slide Dots + < > Controls for Quick Navigation */}
+        <div className="flex items-center justify-center gap-3 mt-6">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous project slide"
+            className="p-2 rounded-lg bg-white/[0.04] hover:bg-white/10 border border-white/10 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            <ChevronLeft size={16} aria-hidden="true" />
+          </button>
+
+          <div className="flex items-center gap-2">
+            {orderedProjects.map((proj, idx) => {
+              const projTitle = String(proj.description.data.title || proj.name);
+              const isActive = idx === safeIndex;
+              return (
+                <button
+                  key={proj.name}
+                  type="button"
+                  onClick={() => goToIndex(idx)}
+                  aria-label={`Go to ${projTitle}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    isActive ? 'w-8 bg-blue-500' : 'w-2 bg-white/20 hover:bg-white/40'
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next project slide"
+            className="p-2 rounded-lg bg-white/[0.04] hover:bg-white/10 border border-white/10 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            <ChevronRight size={16} aria-hidden="true" />
+          </button>
         </div>
       </div>
 
@@ -389,4 +512,12 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
       )}
     </section>
   );
+}
+
+function onPreviewClick(
+  src: string,
+  alt: string,
+  setLightboxImage: React.Dispatch<React.SetStateAction<{ src: string; alt: string } | null>>
+) {
+  setLightboxImage({ src, alt });
 }
