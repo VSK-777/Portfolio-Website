@@ -24,7 +24,7 @@ export function ResumePreview({ stats }: { stats: ProfileStats }) {
             whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative max-w-md mx-auto w-full lg:max-w-none"
+            className="relative max-w-sm lg:max-w-[380px] mx-auto w-full"
           >
             <div className="absolute inset-0 bg-gradient-to-tr from-primary to-secondary blur-3xl opacity-20 -z-10 rounded-full" />
 
