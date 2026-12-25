@@ -27,7 +27,7 @@ title: "Skills"
 - Mockito [Working]
 - Testcontainers [Projects]
 - System Design Fundamentals [Working]
-- OWASP HTML Sanitizer [Tools]
+- OWASP Java HTML Sanitizer [Tools]
 
 # Frontend Development
 - React [Projects]
@@ -45,28 +45,26 @@ title: "Skills"
 - Neon [Tools]
 - Supabase Storage [Projects]
 
-# AI Application Development
+# AI Integration
 - Spring AI [Projects]
 - LangChain4j [Projects]
 - Groq API (Llama 3.1/3.3, Whisper) [Projects]
-- AI API Integration [Projects]
+- LLM & AI API Integration [Projects]
 - Prompt Engineering [Working]
 - Responsible AI Fundamentals [Working]
 
-# DevOps & Cloud
+# Tools & Platforms
 - Docker [Tools]
 - Docker Compose [Tools]
-- Vercel [Tools]
-- Render [Tools]
-- Spring Boot Actuator [Tools]
-- Prometheus / Micrometer [Tools]
-- Linux [Working]
-
-# Tools
 - Git [Tools]
 - GitHub [Tools]
 - Maven [Tools]
 - Postman [Tools]
 - OpenAPI / Swagger [Tools]
+- Spring Boot Actuator [Tools]
+- Prometheus / Micrometer [Tools]
+- Vercel [Tools]
+- Render [Tools]
+- Linux [Working]
 - IntelliJ IDEA [Tools]
 - VS Code [Tools]
