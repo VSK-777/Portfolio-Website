@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Code2, Database, Terminal, Sparkles, Layout, Download, Mail, ExternalLink } from 'lucide-react';
+import { Code2, Database, Terminal, Sparkles, Layout, Download, Mail } from 'lucide-react';
 import Link from 'next/link';
 import type { MarkdownDocument } from '@/lib/content';
 
@@ -40,7 +40,9 @@ export function Hero({
     'Building secure Java & Spring Boot REST APIs, React & TypeScript interfaces, PostgreSQL-backed systems, and practical Generative AI applications.';
   const availability =
     data.availability || 'Open to Java Full Stack Internships';
-  const githubUrl = data.github || 'https://github.com/VSK-777';
+  const titleParts = title.split(/\s*\|\s*/);
+  const primaryRole = titleParts[0] || 'B.Tech Computer Science Engineering Student';
+  const secondaryRole = titleParts.slice(1).join(' · ') || 'Java Full Stack & AI Application Developer';
 
   return (
     <section
@@ -96,10 +98,13 @@ export function Hero({
             <motion.h2
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="text-base md:text-lg xl:text-xl text-blue-400 font-medium mb-5 flex items-start sm:items-center gap-3 tracking-wide"
+              className="text-base md:text-lg xl:text-xl text-blue-400 font-medium mb-5 flex items-start gap-3 tracking-wide"
             >
-              <Terminal className="text-blue-400/80 shrink-0 mt-1 sm:mt-0" size={20} aria-hidden="true" />
-              <span>{title}</span>
+              <Terminal className="text-blue-400/80 shrink-0 mt-1" size={20} aria-hidden="true" />
+              <span className="flex flex-col leading-snug">
+                <span>{primaryRole}</span>
+                <span>{secondaryRole}</span>
+              </span>
             </motion.h2>
 
             <motion.p
@@ -152,26 +157,6 @@ export function Hero({
               >
                 <Mail size={17} aria-hidden="true" /> Contact Me
               </Link>
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile (opens in a new tab)"
-                className="h-11 sm:h-12 px-4 sm:px-5 glass-panel rounded-2xl font-semibold hover:bg-white/10 transition-all duration-300 border border-white/10 inline-flex items-center justify-center gap-2 text-sm md:text-base text-muted-foreground hover:text-foreground"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="17"
-                  height="17"
-                  fill="currentColor"
-                  aria-hidden="true"
-                  className="shrink-0"
-                >
-                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-                </svg>
-                GitHub
-                <ExternalLink size={14} aria-hidden="true" className="opacity-70" />
-              </a>
             </motion.div>
           </motion.div>
 

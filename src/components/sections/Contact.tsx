@@ -247,12 +247,12 @@ export function Contact({
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-5">
-                <h3 className="text-2xl font-bold mb-3 flex items-center gap-2">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-5 flex flex-col items-center text-center justify-center">
+                <h3 className="text-2xl font-bold mb-3 flex items-center justify-center gap-2">
                   <Send className="text-primary" size={24} aria-hidden="true" /> Start a conversation
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-muted-foreground leading-relaxed max-w-md">
                   Have an idea for a project, internship opportunity, or software engineering role? Send a direct message to my Gmail inbox.
                 </p>
               </div>

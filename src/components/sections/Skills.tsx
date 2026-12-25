@@ -111,23 +111,24 @@ export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) 
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr"
         >
           {categories.map((category, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
-              className="glass-panel p-8 rounded-[2rem] group hover:border-primary/50 transition-all duration-500 hover:-translate-y-1.5 relative overflow-hidden h-full flex flex-col"
+              className="glass-panel p-6 sm:p-7 rounded-[1.75rem] group hover:border-primary/50 transition-all duration-500 hover:-translate-y-1.5 relative overflow-hidden h-full flex flex-col"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors duration-500" />
 
-              <div className="w-12 h-12 bg-background/50 rounded-2xl flex items-center justify-center mb-5 text-primary border border-white/10">
-                {getCategoryIcon(category.title)}
+              <div className="flex items-center gap-3.5 mb-4">
+                <div className="w-10 h-10 bg-background/50 rounded-xl flex items-center justify-center text-primary border border-white/10 shrink-0">
+                  {getCategoryIcon(category.title)}
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-foreground leading-snug">{category.title}</h3>
               </div>
 
-              <h3 className="text-xl font-bold mb-5 text-foreground leading-snug">{category.title}</h3>
-
-              <div className="flex flex-wrap gap-2.5 relative z-10 mt-auto mb-auto pt-1">
+              <div className="flex flex-wrap gap-2 relative z-10 content-start">
                 {category.skills.map((skill, i) => (
                   <span
                     key={i}
@@ -138,7 +139,7 @@ export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) 
                           ? 'Working knowledge / coursework'
                           : 'Developer tool or hosting platform'
                     }
-                    className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-default border ${TIER_STYLES[skill.tier]}`}
+                    className={`px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium transition-colors cursor-default border ${TIER_STYLES[skill.tier]}`}
                   >
                     {skill.label}
                   </span>

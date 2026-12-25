@@ -173,14 +173,14 @@ function ProjectVisualPreview({ project }: { project: ProjectItem }) {
         )}
       </div>
 
-      <div className="relative h-[272px] sm:h-[284px] shrink-0 w-full rounded-2xl overflow-hidden border border-white/10 bg-[#070B14]">
+      <div className="relative h-[220px] sm:h-[235px] shrink-0 w-full rounded-2xl overflow-hidden border border-white/10 bg-[#070B14]">
         {viewTab === 'preview' && activeShot ? (
           <>
             <Image
               src={activeShot.src}
               alt={`${project.description.data.title || project.name} — ${activeShot.label}`}
               fill
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+              className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
               sizes="(max-width: 1024px) 92vw, 400px"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 py-2.5 flex items-center justify-between gap-2">
