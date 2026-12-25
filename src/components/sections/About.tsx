@@ -107,9 +107,6 @@ export function About({
                 </span>
               </a>
             </div>
-            <p className="text-[11px] text-muted-foreground text-center">
-              Competitive programming counts verified against live profiles ({stats.verifiedDate}) · {stats.combinedSolved} combined solved
-            </p>
           </motion.div>
 
           <motion.div
