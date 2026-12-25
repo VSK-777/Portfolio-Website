@@ -161,53 +161,29 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
           subtitle="Engineering real-world applications through Java Full-Stack development, backend architecture, real-time systems and practical AI integration."
         />
 
-        {/* Top Slide Selector + < > Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 -mt-4 mb-6">
-          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select project slide">
-            {orderedProjects.map((proj, idx) => {
-              const projTitle = String(proj.description.data.title || proj.name);
-              const isActive = idx === safeIndex;
-              return (
-                <button
-                  key={proj.name}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => goToIndex(idx)}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border inline-flex items-center gap-2 ${
-                    isActive
-                      ? 'bg-blue-600 text-white border-blue-500 shadow-[0_6px_20px_rgba(37,99,235,0.3)]'
-                      : 'bg-white/[0.03] text-muted-foreground hover:text-foreground border-white/10 hover:border-white/20'
-                  }`}
-                >
-                  <span className="font-mono text-[11px] opacity-75">0{idx + 1}</span>
-                  <span>{projTitle}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2.5 ml-auto">
-            <span className="text-xs font-mono text-muted-foreground mr-1">
-              {safeIndex + 1} / {orderedProjects.length}
-            </span>
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous project"
-              className="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-blue-600/20 border border-white/15 hover:border-blue-500/40 text-foreground flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronLeft size={18} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next project"
-              className="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-blue-600/20 border border-white/15 hover:border-blue-500/40 text-foreground flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronRight size={18} aria-hidden="true" />
-            </button>
-          </div>
+        {/* Top Slide Selector */}
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 -mt-4 mb-6" role="tablist" aria-label="Select project slide">
+          {orderedProjects.map((proj, idx) => {
+            const projTitle = String(proj.description.data.title || proj.name);
+            const isActive = idx === safeIndex;
+            return (
+              <button
+                key={proj.name}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => goToIndex(idx)}
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border inline-flex items-center gap-2 ${
+                  isActive
+                    ? 'bg-blue-600 text-white border-blue-500 shadow-[0_6px_20px_rgba(37,99,235,0.3)]'
+                    : 'bg-white/[0.03] text-muted-foreground hover:text-foreground border-white/10 hover:border-white/20'
+                }`}
+              >
+                <span className="font-mono text-[11px] opacity-75">0{idx + 1}</span>
+                <span>{projTitle}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Full-Width Project Slide */}
