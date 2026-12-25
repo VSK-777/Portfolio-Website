@@ -255,14 +255,10 @@ export function Contact({
                   </span>
                   Start a conversation
                 </h3>
-                <div className="my-auto py-6 flex flex-col items-center gap-4 max-w-sm">
+                <div className="my-auto py-6 flex flex-col items-center max-w-sm">
                   <p className="text-muted-foreground leading-relaxed text-base">
                     Have an idea for a project, internship opportunity, or software engineering role? Send a direct message to my Gmail inbox.
                   </p>
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-400" aria-hidden="true" />
-                    Replies directly via Gmail
-                  </span>
                 </div>
               </div>
 
