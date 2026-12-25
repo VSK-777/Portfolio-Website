@@ -47,7 +47,7 @@ export function Hero({
   return (
     <section
       id="home"
-      className="relative min-h-[90vh] lg:min-h-[95vh] py-20 sm:py-24 pt-24 sm:pt-28 flex items-center justify-center overflow-hidden bg-background"
+      className="relative min-h-[90vh] lg:min-h-[95vh] py-16 sm:py-20 pt-20 sm:pt-24 flex items-center justify-center overflow-hidden bg-background"
     >
       {/* Noise Overlay for Gradient Banding Fix (desktop only for mobile GPU performance) */}
       <div
@@ -78,7 +78,7 @@ export function Hero({
               id="availability-badge"
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] text-xs font-semibold tracking-wide mb-7 sm:mb-9 hover:bg-white/20 transition-colors relative z-20 max-w-full"
+              className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] text-xs font-semibold tracking-wide mb-7 sm:mb-9 lg:-mt-4 hover:bg-white/20 transition-colors relative z-20 max-w-full"
             >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
@@ -120,7 +120,7 @@ export function Hero({
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               aria-label="Primary technologies"
-              className="flex flex-wrap gap-2 mb-8 sm:mb-10 w-full"
+              className="flex flex-wrap gap-2 mb-10 sm:mb-14 w-full"
             >
               {PRIMARY_TECH.map((tech) => (
                 <span
