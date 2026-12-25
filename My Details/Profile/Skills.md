@@ -47,11 +47,11 @@ title: "Skills"
 
 # AI Integration
 - Spring AI [Projects]
-- LangChain4j [Projects]
-- Prompt Engineering [Working]
 - Groq API (Llama 3.1/3.3, Whisper) [Projects]
 - LLM & AI API Integration [Projects]
+- LangChain4j [Projects]
 - Responsible AI Fundamentals [Working]
+- Prompt Engineering [Working]
 
 # Tools & Platforms
 - Docker [Tools]
