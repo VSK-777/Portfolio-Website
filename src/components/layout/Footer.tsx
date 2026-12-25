@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import Link from 'next/link';
 import { ArrowUp } from 'lucide-react';
 
 export function Footer() {
@@ -16,7 +17,7 @@ export function Footer() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12 sm:mb-14">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12 sm:mb-16">
           <div className="text-center md:text-left">
             <p className="text-2xl sm:text-3xl font-bold tracking-tight mb-2 text-foreground">
               VAJJHA SAI KRISHNA
@@ -36,11 +37,25 @@ export function Footer() {
           </button>
         </div>
 
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8" />
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8 sm:mb-10" />
 
-        <p className="text-sm text-muted-foreground text-center">
-          Open to Java Full Stack Internships · Mangalagiri, A.P., India
-        </p>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground text-center md:text-left">
+          <p>&copy; {new Date().getFullYear()} Vajjha Sai Krishna. All rights reserved.</p>
+          <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-6">
+            <Link href="#about" className="hover:text-foreground transition-colors font-medium">
+              About
+            </Link>
+            <Link href="#projects" className="hover:text-foreground transition-colors font-medium">
+              Projects
+            </Link>
+            <Link href="#resume" className="hover:text-foreground transition-colors font-medium">
+              Resume
+            </Link>
+            <Link href="#contact" className="hover:text-foreground transition-colors font-medium">
+              Contact
+            </Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );
