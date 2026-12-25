@@ -4,7 +4,6 @@ title: "Skills"
 # Programming Languages
 - Java [Projects]
 - SQL [Projects]
-- Python [Working]
 - JavaScript [Projects]
 - Data Structures & Algorithms [Projects]
 - Object-Oriented Programming [Projects]
@@ -23,17 +22,15 @@ title: "Skills"
 - Resilience4j [Projects]
 - WebSockets & Socket.IO [Projects]
 - Testcontainers [Projects]
-- OWASP Java HTML Sanitizer [Tools]
+- OWASP Java HTML Sanitizer [Projects]
 - JUnit 5 [Projects]
-- Mockito [Working]
-- System Design Fundamentals [Working]
+- Mockito [Projects]
 
 # Frontend Development
 - React [Projects]
 - Vite [Projects]
 - Tailwind CSS [Projects]
 - HTML5 [Projects]
-- Responsive UI Development [Projects]
 - CSS3 [Projects]
 - Recharts [Projects]
 
@@ -46,10 +43,8 @@ title: "Skills"
 
 # AI Integration
 - Spring AI [Projects]
-- Groq API (Llama 3.1/3.3, Whisper) [Projects]
-- LLM & AI API Integration [Projects]
 - LangChain4j [Projects]
-- Responsible AI Fundamentals [Working]
+- Groq API (Llama 3.1/3.3, Whisper) [Projects]
 - Prompt Engineering [Working]
 
 # Tools & Platforms
@@ -61,9 +56,8 @@ title: "Skills"
 - Postman [Tools]
 - OpenAPI / Swagger [Tools]
 - Spring Boot Actuator [Tools]
+- Prometheus / Micrometer [Tools]
 - Vercel [Tools]
 - Render [Tools]
-- Prometheus / Micrometer [Tools]
-- Linux [Working]
 - VS Code [Tools]
 - IntelliJ IDEA [Tools]

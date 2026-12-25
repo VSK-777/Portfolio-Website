@@ -90,7 +90,7 @@ export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) 
         <SectionIntro
           label="Technical Stack"
           title="Engineering Skills & Technologies"
-          subtitle="Verified technologies applied across full-stack projects, coursework, testing suites, and cloud deployments."
+          subtitle="Technologies I have applied across personal projects, internship deliverables, and hands-on development."
         />
 
         {/* Credibility Tier Legend (replaces artificial proficiency bars) */}
@@ -132,13 +132,6 @@ export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) 
                 {category.skills.map((skill, i) => (
                   <span
                     key={i}
-                    title={
-                      skill.tier === 'Projects'
-                        ? 'Applied in implemented projects'
-                        : skill.tier === 'Working'
-                          ? 'Working knowledge / coursework'
-                          : 'Developer tool or hosting platform'
-                    }
                     className={`px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium transition-colors cursor-default border ${TIER_STYLES[skill.tier]}`}
                   >
                     {skill.label}
@@ -148,6 +141,43 @@ export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) 
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Concise Project-Evidence Traceability */}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5 text-xs text-muted-foreground">
+          <span className="font-semibold text-foreground/90">Verified Source Evidence:</span>
+          <a
+            href="https://github.com/VSK-777/ArogyaMitra"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-foreground/90 transition-colors"
+          >
+            ArogyaMitra
+          </a>
+          <a
+            href="https://github.com/VSK-777/AIAlgoCoach"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-foreground/90 transition-colors"
+          >
+            AIAlgoCoach
+          </a>
+          <a
+            href="https://github.com/VSK-777/TechnoHacks-Internship"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-foreground/90 transition-colors"
+          >
+            TechnoHacks / VSK AI Connect
+          </a>
+          <a
+            href="https://github.com/VSK-777/InternSpark-Internship"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-foreground/90 transition-colors"
+          >
+            InternSpark
+          </a>
+        </div>
       </div>
     </section>
   );
