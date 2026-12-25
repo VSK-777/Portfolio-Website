@@ -111,7 +111,7 @@ export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) 
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
         >
           {categories.map((category, index) => (
             <motion.div
