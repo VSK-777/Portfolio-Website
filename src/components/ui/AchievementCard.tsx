@@ -48,7 +48,7 @@ export function AchievementCard({ achievement, onClickImage }: AchievementCardPr
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3 }}
-      className={`relative flex-none w-[300px] sm:w-[350px] h-[490px] snap-start glass-panel rounded-3xl overflow-hidden group hover:border-primary/50 transition-all duration-300 flex flex-col ${
+      className={`relative flex-none w-[300px] sm:w-[350px] min-h-[490px] snap-start glass-panel rounded-3xl overflow-hidden group hover:border-primary/50 transition-all duration-300 flex flex-col ${
         isFeatured ? 'border-primary/30 ring-1 ring-primary/20' : 'border-white/10'
       }`}
     >
@@ -145,11 +145,6 @@ export function AchievementCard({ achievement, onClickImage }: AchievementCardPr
                     {skill.trim()}
                   </span>
                 ))}
-              {data.skills.split(',').length > 2 && (
-                <span className="text-[10px] font-bold text-muted-foreground px-1 py-1">
-                  +{data.skills.split(',').length - 2}
-                </span>
-              )}
             </div>
           )}
 

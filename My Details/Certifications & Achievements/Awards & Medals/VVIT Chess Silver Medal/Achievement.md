@@ -1,5 +1,5 @@
 ---
-title: "2nd Prize (Silver Medal) — VIVA VVITU Chess"
+title: "2nd Prize (Silver Medal) — Chess"
 organization: "Vasireddy Venkatadri International Technological University"
 date: "2025-12-01"
 featured: true
