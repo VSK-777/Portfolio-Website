@@ -247,14 +247,23 @@ export function Contact({
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5 flex flex-col items-center text-center justify-center">
-                <h3 className="text-2xl font-bold mb-3 flex items-center justify-center gap-2">
-                  <Send className="text-primary" size={24} aria-hidden="true" /> Start a conversation
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              <div className="lg:col-span-5 flex flex-col items-center text-center h-full">
+                <h3 className="text-2xl font-bold flex items-center justify-center gap-2.5">
+                  <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary shrink-0">
+                    <Send size={18} aria-hidden="true" />
+                  </span>
+                  Start a conversation
                 </h3>
-                <p className="text-muted-foreground leading-relaxed max-w-md">
-                  Have an idea for a project, internship opportunity, or software engineering role? Send a direct message to my Gmail inbox.
-                </p>
+                <div className="my-auto py-6 flex flex-col items-center gap-4 max-w-sm">
+                  <p className="text-muted-foreground leading-relaxed text-base">
+                    Have an idea for a project, internship opportunity, or software engineering role? Send a direct message to my Gmail inbox.
+                  </p>
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
+                    <span className="w-1.5 h-1.5 rounded-full bg-green-400" aria-hidden="true" />
+                    Replies directly via Gmail
+                  </span>
+                </div>
               </div>
 
               <form onSubmit={handleSubmit} className="lg:col-span-7 flex flex-col gap-4 w-full" noValidate>
