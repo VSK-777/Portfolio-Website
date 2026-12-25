@@ -7,10 +7,10 @@
   --color-card-foreground: #F8FAFC;
   --color-popover: #111827;
   --color-popover-foreground: #F8FAFC;
-  --color-primary: #3B82F6;
+  --color-primary: #2563EB;
   --color-primary-foreground: #ffffff;
   --color-secondary: #22D3EE;
-  --color-secondary-foreground: #ffffff;
+  --color-secondary-foreground: #0B1120;
   --color-muted: #1E293B;
   --color-muted-foreground: #94A3B8;
   --color-accent: #1E293B;
@@ -71,6 +71,15 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-border);
+  }
+
+  #experience,
+  #education,
+  #achievements,
+  #resume,
+  #contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
   }
 }
 

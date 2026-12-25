@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
@@ -20,6 +20,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>('home');
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -33,6 +34,7 @@ export function Navbar() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        toggleButtonRef.current?.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -65,7 +67,7 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
-        <Link href="#home" aria-label="Vajjha Sai Krishna home" className="text-xl font-bold tracking-tighter gradient-text">
+        <Link href="#home" aria-label="VSK — Vajjha Sai Krishna home" className="text-xl font-bold tracking-tighter gradient-text">
           VSK
         </Link>
 
@@ -79,7 +81,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isActive ? 'location' : undefined}
                 className={`text-sm font-medium transition-colors relative py-1 ${
-                  isActive ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground'
+                  isActive ? 'text-blue-400 font-semibold' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {item.name}
@@ -96,6 +98,7 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <button
+          ref={toggleButtonRef}
           type="button"
           className="md:hidden text-foreground p-2 rounded-lg hover:bg-white/5"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

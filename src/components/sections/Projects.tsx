@@ -1,5 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -14,10 +15,18 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { SectionIntro } from '@/components/ui/SectionIntro';
-import { Lightbox } from '@/components/ui/Lightbox';
 import type { ProjectItem } from '@/lib/content';
 import { ProjectArchitecture } from '@/components/projects/ProjectArchitecture';
-import { ProjectDetailModal } from '@/components/projects/ProjectDetailModal';
+
+const Lightbox = dynamic(
+  () => import('@/components/ui/Lightbox').then((mod) => mod.Lightbox),
+  { ssr: false }
+);
+
+const ProjectDetailModal = dynamic(
+  () => import('@/components/projects/ProjectDetailModal').then((mod) => mod.ProjectDetailModal),
+  { ssr: false }
+);
 
 function GithubIcon({ size = 14 }: { size?: number }) {
   return (
@@ -242,7 +251,7 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
                     : 'bg-white/[0.03] text-muted-foreground hover:text-foreground border-white/10 hover:border-white/20'
                 }`}
               >
-                <span className="font-mono text-[11px] opacity-75">0{idx + 1}</span>
+                <span className={`font-mono text-xs ${isActive ? 'text-white/95' : 'text-slate-300'}`}>0{idx + 1}</span>
                 <span>{projTitle}</span>
               </button>
             );
@@ -306,7 +315,7 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
                       <button
                         type="button"
                         onClick={() => onPreviewClick(activeShot.src, `${title} — ${activeShot.label}`, setLightboxImage)}
-                        aria-label={`Enlarge ${title} screenshot`}
+                        aria-label={`Zoom ${title} screenshot`}
                         className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-cyan-300 transition-colors cursor-pointer"
                       >
                         <Maximize2 size={13} aria-hidden="true" />
@@ -320,7 +329,6 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
                       <button
                         type="button"
                         onClick={() => setLightboxImage({ src: activeShot.src, alt: `${title} — ${activeShot.label}` })}
-                        aria-label={`Open full preview for ${title}`}
                         className="relative w-full h-full block group/shot cursor-zoom-in text-left"
                       >
                         <Image
@@ -349,7 +357,7 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
                     <button
                       type="button"
                       onClick={() => setSelectedProject(activeProject)}
-                      aria-label={`Explore full engineering details for ${title}`}
+                      aria-label={`Explore Project: ${title}`}
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                     >
                       <span>Explore Project</span>
@@ -387,7 +395,7 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
                         href={String(meta.docs)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${title} Documentation`}
+                        aria-label={`Docs for ${title}`}
                         className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                       >
                         <BookOpen size={13} aria-hidden="true" />
@@ -518,10 +526,15 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
                   type="button"
                   onClick={() => goToIndex(idx)}
                   aria-label={`Go to ${projTitle}`}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    isActive ? 'w-8 bg-blue-500' : 'w-2 bg-white/20 hover:bg-white/40'
-                  }`}
-                />
+                  className="min-w-[24px] min-h-[24px] p-2 flex items-center justify-center cursor-pointer"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 rounded-full transition-all ${
+                      isActive ? 'w-8 bg-blue-500' : 'w-2 bg-white/20 hover:bg-white/40'
+                    }`}
+                  />
+                </button>
               );
             })}
           </div>

@@ -73,17 +73,17 @@ export function About({
               >
                 <Code2 size={26} className="text-primary mb-2 group-hover:scale-110 transition-transform" aria-hidden="true" />
                 <span className="text-2xl sm:text-3xl font-bold text-foreground mb-1">{stats.codechefSolved}</span>
-                <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-bold mb-1">
+                <span className="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1">
                   CodeChef Solved
                 </span>
-                <span className="text-[11px] text-primary font-semibold">
+                <span className="text-xs text-primary font-semibold">
                   Rating {stats.codechefRating} · {stats.codechefStars} ({stats.codechefDivision})
                 </span>
-                <span className="text-[10px] text-muted-foreground mt-0.5 mb-2">
+                <span className="text-xs text-muted-foreground mt-0.5 mb-2">
                   Peak: {stats.codechefHighestRating}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-primary uppercase tracking-wider">
-                  Verify Profile <ExternalLink size={10} aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-primary uppercase tracking-wider">
+                  Verify Profile <ExternalLink size={12} aria-hidden="true" />
                 </span>
               </a>
 
@@ -96,14 +96,14 @@ export function About({
               >
                 <Terminal size={26} className="text-secondary mb-2 group-hover:scale-110 transition-transform" aria-hidden="true" />
                 <span className="text-2xl sm:text-3xl font-bold text-foreground mb-1">{stats.leetcodeSolved}</span>
-                <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-bold mb-1">
+                <span className="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1">
                   LeetCode Solved
                 </span>
-                <span className="text-[11px] text-secondary font-semibold mb-2">
+                <span className="text-xs text-secondary font-semibold mb-2">
                   {stats.leetcodeBreakdown}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-secondary uppercase tracking-wider mt-auto">
-                  Verify Profile <ExternalLink size={10} aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-secondary uppercase tracking-wider mt-auto">
+                  Verify Profile <ExternalLink size={12} aria-hidden="true" />
                 </span>
               </a>
             </div>

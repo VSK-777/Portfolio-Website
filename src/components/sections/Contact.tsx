@@ -312,7 +312,7 @@ export function Contact({
                     }}
                     placeholder="Enter your name"
                     aria-invalid={status === 'error' && name.trim().length < 2 ? true : undefined}
-                    className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground focus:border-primary/60 transition-colors"
                   />
                 </div>
 
@@ -334,7 +334,7 @@ export function Contact({
                     }}
                     placeholder="Enter your email"
                     aria-invalid={status === 'error' && !isValidEmail(senderEmail.trim()) ? true : undefined}
-                    className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground focus:border-primary/60 transition-colors"
                   />
                 </div>
 
@@ -356,7 +356,7 @@ export function Contact({
                     }}
                     placeholder="Write your message..."
                     aria-invalid={status === 'error' && message.trim().length < 3 ? true : undefined}
-                    className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground focus:border-primary/60 transition-colors resize-none"
                   />
                 </div>
 

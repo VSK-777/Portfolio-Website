@@ -148,6 +148,20 @@ export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
                           ))}
                         </ul>
                       )}
+
+                      {school.semesterPerformances.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-2" aria-label="Semester SGPA performance">
+                          {school.semesterPerformances.map((item, idx) => (
+                            <span
+                              key={idx}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs text-muted-foreground"
+                            >
+                              <span className="font-medium text-foreground/85">{item.sem}:</span>
+                              <span>{item.sgpa}</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
                       
                       {school.otherContent && (
                          <div className="mt-4 text-muted-foreground text-sm">

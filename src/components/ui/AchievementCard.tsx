@@ -53,7 +53,7 @@ export function AchievementCard({ achievement, onClickImage }: AchievementCardPr
       }`}
     >
       {isFeatured && (
-        <div className="absolute top-3 right-3 z-30 bg-primary text-white text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-lg shadow-primary/30 pointer-events-none">
+        <div className="absolute top-3 right-3 z-30 bg-primary text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-lg shadow-primary/30 pointer-events-none">
           <Star size={11} fill="currentColor" aria-hidden="true" /> Featured
         </div>
       )}
@@ -82,10 +82,10 @@ export function AchievementCard({ achievement, onClickImage }: AchievementCardPr
             <div className="relative w-full h-full group-hover:scale-105 transition-transform duration-500 bg-gradient-to-br from-primary/20 via-[#0B1120] to-blue-900/20 flex items-end justify-center px-5 pb-4 pt-10 overflow-hidden">
               <div className="relative z-10 w-full rounded-2xl border border-white/15 bg-black/50 backdrop-blur-md p-3.5 shadow-xl flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/15 border border-primary/30 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary bg-primary/15 border border-primary/30 px-2.5 py-0.5 rounded-full whitespace-nowrap">
                     <FileText size={11} aria-hidden="true" /> PDF Certificate
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/75 group-hover:text-white transition-colors whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/75 group-hover:text-white transition-colors whitespace-nowrap">
                     <Eye size={12} aria-hidden="true" /> Preview
                   </span>
                 </div>
@@ -140,7 +140,7 @@ export function AchievementCard({ achievement, onClickImage }: AchievementCardPr
                 .map((skill: string, i: number) => (
                   <span
                     key={i}
-                    className="text-[10px] font-bold uppercase tracking-wider bg-white/5 text-muted-foreground px-2 py-1 rounded-md"
+                    className="text-xs font-bold uppercase tracking-wider bg-white/5 text-muted-foreground px-2 py-1 rounded-md"
                   >
                     {skill.trim()}
                   </span>

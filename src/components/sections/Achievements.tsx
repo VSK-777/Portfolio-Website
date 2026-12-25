@@ -1,12 +1,17 @@
 "use client";
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AchievementCard } from '../ui/AchievementCard';
-import { Lightbox } from '../ui/Lightbox';
 import { LayoutGrid, List, ChevronLeft, ChevronRight, Award, ExternalLink, Eye } from 'lucide-react';
 import { PremiumMarkdown } from '@/lib/markdown';
 import { SectionIntro } from '@/components/ui/SectionIntro';
 import type { AchievementItem } from '@/lib/content';
+
+const Lightbox = dynamic(
+  () => import('../ui/Lightbox').then((mod) => mod.Lightbox),
+  { ssr: false }
+);
 
 const ORDERED_CATEGORIES = [
   'Professional Certifications',
@@ -23,6 +28,13 @@ const FEATURED_CREDENTIAL_ORDER = [
   'Board Infinity Java Spring Boot Backend',
   'Meta Front-End Developer',
 ];
+
+const FEATURED_CREDENTIAL_TAGS: Record<string, string> = {
+  'NPTEL Programming in Java': 'Top 1% · 99% Gold',
+  'IBM Generative AI for Java and Spring': '4-Course Spec.',
+  'Board Infinity Java Spring Boot Backend': '3-Course Spec.',
+  'Meta Front-End Developer': '9-Course Cert.',
+};
 
 function formatAchievementDate(dateStr?: string, monthFormat: 'short' | 'long' = 'short'): string | null {
   if (!dateStr) return null;
@@ -126,18 +138,24 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                 <Award size={20} className="text-yellow-400 shrink-0" aria-hidden="true" />
                 <h3 className="text-xl font-bold text-foreground">Key Highlighted Credentials</h3>
               </div>
-              <span className="text-xs font-semibold text-muted-foreground">
-                Verified · {featuredCredentials.length} Core Certifications
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-foreground">
+                  CodeChef 2,337 · LeetCode 263 Solved
+                </span>
+                <span className="text-xs font-semibold text-muted-foreground">
+                  Verified · {featuredCredentials.length} Core Certifications
+                </span>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-fr">
-              {featuredCredentials.map((cred, idx) => {
+              {featuredCredentials.map((cred) => {
                 const isNptelJava = cred.folderName === 'NPTEL Programming in Java';
                 const lightboxTarget = cred.previewImage || cred.image || cred.pdf;
                 const lightboxIsPdf = Boolean(!cred.previewImage && !cred.image && cred.pdf);
                 const formattedDate = formatAchievementDate(cred.data.date, 'short');
                 const verifyLink = cred.data.verificationUrl || cred.data.url;
+                const credentialTag = FEATURED_CREDENTIAL_TAGS[cred.folderName] ?? 'Verified';
                 return (
                   <div
                     key={cred.id}
@@ -150,16 +168,16 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span
-                          className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                          className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                             isNptelJava
                               ? 'bg-yellow-500/20 text-yellow-200 border border-yellow-500/35'
                               : 'bg-primary/20 text-blue-300 border border-primary/35'
                           }`}
                         >
-                          {isNptelJava ? 'Top 1% · 99% Gold' : `Featured #${idx + 1}`}
+                          {credentialTag}
                         </span>
                         {formattedDate && (
-                          <span className="text-[10px] text-muted-foreground font-medium">
+                          <span className="text-xs text-muted-foreground font-medium">
                             {formattedDate}
                           </span>
                         )}
@@ -176,7 +194,7 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                             handleImageClick(lightboxTarget, cred.data.title, lightboxIsPdf)
                           }
                           aria-label={`Preview ${cred.data.title} certificate`}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
                         >
                           <Eye size={12} aria-hidden="true" /> Preview
                         </button>
@@ -187,7 +205,7 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Verify ${cred.data.title}`}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-secondary hover:underline ml-auto"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline ml-auto"
                         >
                           Verify <ExternalLink size={11} aria-hidden="true" />
                         </a>
@@ -201,10 +219,11 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
         )}
 
         <div className="flex justify-end mb-8">
-          <div className="flex bg-white/5 p-1 rounded-xl border border-white/5">
+          <div role="group" aria-label="Achievements view mode" className="flex bg-white/5 p-1 rounded-xl border border-white/5">
             <button
               type="button"
               onClick={() => setViewMode('gallery')}
+              aria-pressed={viewMode === 'gallery'}
               className={`p-3 rounded-lg flex items-center gap-2 text-sm font-bold transition-all duration-300 cursor-pointer ${
                 viewMode === 'gallery'
                   ? 'bg-primary text-white shadow-lg'
@@ -216,6 +235,7 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
             <button
               type="button"
               onClick={() => setViewMode('timeline')}
+              aria-pressed={viewMode === 'timeline'}
               className={`p-3 rounded-lg flex items-center gap-2 text-sm font-bold transition-all duration-300 cursor-pointer ${
                 viewMode === 'timeline'
                   ? 'bg-primary text-white shadow-lg'
@@ -235,27 +255,27 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
           className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-14 auto-rows-fr"
         >
           <div className="glass-panel p-6 rounded-3xl text-center flex flex-col justify-center items-center group hover:border-primary/50 transition-colors">
-            <h4 className="text-4xl md:text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">
+            <p className="text-4xl md:text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">
               {stats.total}
-            </h4>
+            </p>
             <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Total Milestones</p>
           </div>
           <div className="glass-panel p-6 rounded-3xl text-center flex flex-col justify-center items-center group hover:border-primary/50 transition-colors">
-            <h4 className="text-4xl md:text-5xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform">
+            <p className="text-4xl md:text-5xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform">
               {stats.certs}
-            </h4>
+            </p>
             <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Certificates</p>
           </div>
           <div className="glass-panel p-6 rounded-3xl text-center flex flex-col justify-center items-center group hover:border-primary/50 transition-colors">
-            <h4 className="text-4xl md:text-5xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform">
+            <p className="text-4xl md:text-5xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform">
               {stats.badges}
-            </h4>
+            </p>
             <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Badges</p>
           </div>
           <div className="glass-panel p-6 rounded-3xl text-center flex flex-col justify-center items-center group hover:border-primary/50 transition-colors">
-            <h4 className="text-4xl md:text-5xl font-bold text-yellow-400 mb-2 group-hover:scale-110 transition-transform">
+            <p className="text-4xl md:text-5xl font-bold text-yellow-400 mb-2 group-hover:scale-110 transition-transform">
               {stats.awards}
-            </h4>
+            </p>
             <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Awards</p>
           </div>
         </motion.div>
@@ -263,12 +283,13 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
         {/* Filter Bar + Sideways Scroll Controls */}
         {viewMode === 'gallery' && categories.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <div className="flex flex-wrap gap-2">
+            <div role="group" aria-label="Filter achievements by category" className="flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
+                  aria-pressed={activeFilter === cat}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
                     activeFilter === cat
                       ? 'bg-primary text-white shadow-lg shadow-primary/25'

@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Code2, Database, Terminal, Sparkles, Layout, Download, Mail } from 'lucide-react';
+import { Code2, Database, Terminal, Sparkles, Layout, Download, Mail, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import type { MarkdownDocument } from '@/lib/content';
 
@@ -26,7 +26,9 @@ export function Hero({
     title?: string;
     tagline?: string;
     availability?: string;
+    location?: string;
     github?: string;
+    linkedin?: string;
   }> | null;
 }) {
   const prefersReducedMotion = useReducedMotion();
@@ -40,6 +42,9 @@ export function Hero({
     'Building secure Java & Spring Boot REST APIs, React & TypeScript interfaces, PostgreSQL-backed systems, and practical Generative AI applications.';
   const availability =
     data.availability || 'Open to Java Full Stack Internships';
+  const location = data.location || 'Mangalagiri, A.P., India';
+  const githubUrl = data.github || 'https://github.com/VSK-777';
+  const linkedinUrl = data.linkedin || 'https://www.linkedin.com/in/vajjha-sai-krishna';
   const titleParts = title.split(/\s*\|\s*/);
   const primaryRole = titleParts[0] || 'B.Tech Computer Science Engineering Student';
   const secondaryRole = titleParts.slice(1).join(' · ') || 'Java Full Stack & AI Application Developer';
@@ -78,7 +83,7 @@ export function Hero({
               id="availability-badge"
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] text-xs font-semibold tracking-wide mb-7 sm:mb-9 lg:-mt-4 lg:-translate-y-[13px] hover:bg-white/20 transition-colors relative z-20 max-w-full"
+              className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] text-xs font-semibold tracking-wide mb-7 sm:mb-9 lg:-mt-4 lg:-translate-y-[13px] transition-colors relative z-20 max-w-full"
             >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
@@ -95,7 +100,7 @@ export function Hero({
               {name}
             </motion.h1>
 
-            <motion.h2
+            <motion.p
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               className="text-base md:text-lg xl:text-xl text-blue-400 font-medium mb-5 flex items-start gap-3 tracking-wide"
@@ -105,12 +110,12 @@ export function Hero({
                 <span>{primaryRole}</span>
                 <span>{secondaryRole}</span>
               </span>
-            </motion.h2>
+            </motion.p>
 
             <motion.p
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="text-base md:text-lg mb-6 text-muted-foreground leading-relaxed max-w-2xl font-light"
+              className="text-base md:text-lg mb-6 text-muted-foreground leading-relaxed max-w-2xl font-normal"
             >
               {tagline}
             </motion.p>
@@ -133,31 +138,66 @@ export function Hero({
             </motion.div>
 
             {/* Accessible Hero CTA Hierarchy */}
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex flex-wrap items-center gap-3 relative w-full lg:translate-y-[40px]"
-            >
-              <Link
-                href="#projects"
-                className="h-11 sm:h-12 px-5 sm:px-6 bg-primary text-primary-foreground rounded-2xl font-bold hover:bg-primary/90 transition-all duration-300 hover:shadow-[0_12px_40px_rgba(59,130,246,0.35)] text-center inline-flex items-center justify-center gap-2 text-sm md:text-base"
+            <div className="flex flex-col items-start gap-4 w-full lg:translate-y-[40px]">
+              <motion.div
+                initial={false}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex flex-wrap items-center gap-3 relative w-full"
               >
-                <Sparkles size={17} aria-hidden="true" /> View Projects
-              </Link>
-              <a
-                href="/portfolio-assets/VSK%20Resume.pdf"
-                download="VSK-Resume.pdf"
-                className="h-11 sm:h-12 px-5 sm:px-6 glass-panel rounded-2xl font-bold hover:bg-white/10 transition-all duration-300 border border-secondary/35 text-secondary inline-flex items-center justify-center gap-2 text-sm md:text-base"
+                <Link
+                  href="#projects"
+                  className="h-11 sm:h-12 px-5 sm:px-6 bg-primary text-primary-foreground rounded-2xl font-bold hover:bg-primary/90 transition-all duration-300 hover:shadow-[0_12px_40px_rgba(59,130,246,0.35)] text-center inline-flex items-center justify-center gap-2 text-sm md:text-base"
+                >
+                  <Sparkles size={17} aria-hidden="true" /> View Projects
+                </Link>
+                <a
+                  href="/portfolio-assets/VSK%20Resume.pdf"
+                  download="Vajjha_Sai_Krishna_Resume.pdf"
+                  className="h-11 sm:h-12 px-5 sm:px-6 glass-panel rounded-2xl font-bold hover:bg-white/10 transition-all duration-300 border border-secondary/35 text-secondary inline-flex items-center justify-center gap-2 text-sm md:text-base"
+                >
+                  <Download size={17} aria-hidden="true" /> Download Resume
+                </a>
+                <Link
+                  href="#contact"
+                  className="h-11 sm:h-12 px-5 sm:px-6 glass-panel rounded-2xl font-bold hover:bg-white/10 transition-all duration-300 border border-white/10 inline-flex items-center justify-center gap-2 text-sm md:text-base text-foreground"
+                >
+                  <Mail size={17} aria-hidden="true" /> Contact Me
+                </Link>
+              </motion.div>
+
+              <motion.div
+                initial={false}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-muted-foreground"
               >
-                <Download size={17} aria-hidden="true" /> Download Resume
-              </a>
-              <Link
-                href="#contact"
-                className="h-11 sm:h-12 px-5 sm:px-6 glass-panel rounded-2xl font-bold hover:bg-white/10 transition-all duration-300 border border-white/10 inline-flex items-center justify-center gap-2 text-sm md:text-base text-foreground"
-              >
-                <Mail size={17} aria-hidden="true" /> Contact Me
-              </Link>
-            </motion.div>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin size={14} className="text-primary shrink-0" aria-hidden="true" />
+                  <span>{location}</span>
+                </span>
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              </motion.div>
+            </div>
           </motion.div>
 
           {/* Right Column: Visual Signature (Floating Badges & Code Abstraction) */}

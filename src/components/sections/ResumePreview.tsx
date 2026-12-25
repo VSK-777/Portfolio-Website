@@ -76,7 +76,7 @@ export function ResumePreview({ stats }: { stats: ProfileStats }) {
                   <Briefcase size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-foreground">Internships</h4>
+                  <h3 className="font-bold text-foreground">Internships</h3>
                   <p className="text-sm text-muted-foreground">InternSpark (A+ / LOR) &amp; TechnoHacks, 2026</p>
                 </div>
               </div>
@@ -85,7 +85,7 @@ export function ResumePreview({ stats }: { stats: ProfileStats }) {
                   <GraduationCap size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-foreground">B.Tech CSE (3-2)</h4>
+                  <h3 className="font-bold text-foreground">B.Tech CSE (3-2)</h3>
                   <p className="text-sm text-muted-foreground">VVIT · CGPA: 8.86 (2024 – 2028)</p>
                 </div>
               </div>
@@ -94,7 +94,7 @@ export function ResumePreview({ stats }: { stats: ProfileStats }) {
                   <Award size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-foreground">DSA Practice</h4>
+                  <h3 className="font-bold text-foreground">DSA Practice</h3>
                   <p className="text-sm text-muted-foreground">
                     {stats.codechefSolved} CodeChef · {stats.leetcodeSolved} LeetCode
                   </p>
@@ -105,7 +105,7 @@ export function ResumePreview({ stats }: { stats: ProfileStats }) {
                   <MapPin size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-foreground">Location</h4>
+                  <h3 className="font-bold text-foreground">Location</h3>
                   <p className="text-sm text-muted-foreground">Mangalagiri, A.P., India</p>
                 </div>
               </div>
