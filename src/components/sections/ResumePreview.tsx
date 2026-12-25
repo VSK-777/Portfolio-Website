@@ -70,10 +70,6 @@ export function ResumePreview({ stats }: { stats: ProfileStats }) {
               <FileText size={14} aria-hidden="true" /> Quick Overview
             </div>
 
-            <h3 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight leading-tight">
-              Fast Facts &amp; <br /> <span className="gradient-text">At a Glance</span>
-            </h3>
-
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10 auto-rows-fr">
               <div className="glass-panel p-4 rounded-2xl flex items-start gap-4 border border-white/5 h-full">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
