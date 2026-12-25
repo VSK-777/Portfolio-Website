@@ -373,7 +373,7 @@ export function Contact({
                       </>
                     ) : (
                       <>
-                        <Send size={18} aria-hidden="true" /> Send via Gmail
+                        <Send size={18} aria-hidden="true" /> Send Message
                       </>
                     )}
                   </button>
