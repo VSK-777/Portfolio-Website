@@ -78,7 +78,7 @@ export function Hero({
               id="availability-badge"
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] text-xs font-semibold tracking-wide mb-7 sm:mb-9 lg:-mt-4 lg:-translate-x-[1px] lg:-translate-y-[13px] hover:bg-white/20 transition-colors relative z-20 max-w-full"
+              className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] text-xs font-semibold tracking-wide mb-7 sm:mb-9 lg:-mt-4 lg:-translate-y-[13px] hover:bg-white/20 transition-colors relative z-20 max-w-full"
             >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
@@ -136,7 +136,7 @@ export function Hero({
             <motion.div
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-wrap items-center gap-3 relative w-full lg:translate-x-[12px] lg:translate-y-[40px]"
+              className="flex flex-wrap items-center gap-3 relative w-full lg:translate-y-[40px]"
             >
               <Link
                 href="#projects"
