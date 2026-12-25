@@ -40,7 +40,7 @@ export function Footer() {
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8 sm:mb-10" />
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground text-center md:text-left">
-          <p>&copy; {new Date().getFullYear()} Vajjha Sai Krishna. All rights reserved.</p>
+          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} Vajjha Sai Krishna. All rights reserved.</p>
           <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-6">
             <Link href="#about" className="hover:text-foreground transition-colors font-medium">
               About
