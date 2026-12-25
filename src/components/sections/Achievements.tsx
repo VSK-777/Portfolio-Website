@@ -138,14 +138,9 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                 <Award size={20} className="text-yellow-400 shrink-0" aria-hidden="true" />
                 <h3 className="text-xl font-bold text-foreground">Key Highlighted Credentials</h3>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-foreground">
-                  CodeChef 2,337 · LeetCode 263 Solved
-                </span>
-                <span className="text-xs font-semibold text-muted-foreground">
-                  Verified · {featuredCredentials.length} Core Certifications
-                </span>
-              </div>
+              <span className="text-xs font-semibold text-muted-foreground">
+                Verified · {featuredCredentials.length} Core Certifications
+              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-fr">
