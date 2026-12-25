@@ -67,25 +67,31 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Name and message are required.' }, { status: 400 });
     }
 
-    const payload = body as { name?: unknown; message?: unknown; website?: unknown };
+    const payload = body as { name?: unknown; email?: unknown; message?: unknown; website?: unknown };
 
     // Honeypot field: silently succeed without sending email when filled by bots
     if (typeof payload.website === 'string' && payload.website.trim().length > 0) {
-      return NextResponse.json({ ok: true, message: 'Message sent directly to Gmail.' });
+      return NextResponse.json({ ok: true, message: 'Message sent successfully!' });
     }
 
     const rawName = payload.name;
+    const rawEmail = payload.email;
     const rawMessage = payload.message;
 
-    if (typeof rawName !== 'string' || typeof rawMessage !== 'string') {
-      return NextResponse.json({ error: 'Name and message must be valid text.' }, { status: 400 });
+    if (typeof rawName !== 'string' || typeof rawEmail !== 'string' || typeof rawMessage !== 'string') {
+      return NextResponse.json({ error: 'Name, email, and message must be valid text.' }, { status: 400 });
     }
 
     const safeName = rawName.replace(/[\x00-\x1F\x7F]+/g, ' ').trim();
+    const safeEmail = rawEmail.replace(/[\x00-\x1F\x7F]+/g, '').trim();
     const safeMessage = rawMessage.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '').trim();
 
     if (safeName.length < 2 || safeName.length > 100) {
       return NextResponse.json({ error: 'Please enter a valid name (2–100 characters).' }, { status: 400 });
+    }
+
+    if (safeEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safeEmail)) {
+      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
     }
 
     if (safeMessage.length < 3 || safeMessage.length > 3000) {
@@ -123,18 +129,20 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: `"Portfolio Contact" <${gmailUser}>`,
       to: toEmail,
+      replyTo: safeEmail,
       subject: `Portfolio Message from ${safeName}`,
       text: [
         `New message from your Portfolio Website:`,
         ``,
         `Name: ${safeName}`,
+        `Email: ${safeEmail}`,
         ``,
         `Message:`,
         safeMessage,
       ].join('\n'),
     });
 
-    return NextResponse.json({ ok: true, message: 'Message sent directly to Gmail.' });
+    return NextResponse.json({ ok: true, message: 'Message sent successfully!' });
   } catch (error) {
     console.error('Error sending Gmail contact message:', error);
     return NextResponse.json(

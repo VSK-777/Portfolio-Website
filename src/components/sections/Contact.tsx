@@ -71,19 +71,30 @@ export function Contact({
 
   const emailAddress = email.replace('mailto:', '');
   const [name, setName] = useState('');
+  const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
 
+  const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === 'sending') return;
+
     const trimmedName = name.trim();
+    const trimmedEmail = senderEmail.trim();
     const trimmedMessage = message.trim();
 
     if (trimmedName.length < 2) {
       setStatus('error');
       setFeedback('Please enter at least 2 characters for your name.');
+      return;
+    }
+    if (!isValidEmail(trimmedEmail)) {
+      setStatus('error');
+      setFeedback('Please enter a valid email address.');
       return;
     }
     if (trimmedMessage.length < 3) {
@@ -99,22 +110,28 @@ export function Contact({
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: trimmedName, message: trimmedMessage, website }),
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          website,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
         setStatus('error');
-        setFeedback(data.error || 'Failed to send message via Gmail.');
+        setFeedback(data.error || 'Failed to send message. Please try again.');
         return;
       }
       setStatus('success');
-      setFeedback(data.message || 'Message sent directly to Gmail.');
+      setFeedback('Message sent successfully!');
       setName('');
+      setSenderEmail('');
       setMessage('');
       setWebsite('');
     } catch {
       setStatus('error');
-      setFeedback('Network error while sending message.');
+      setFeedback('Network error while sending message. Please try again.');
     }
   };
 
@@ -257,7 +274,7 @@ export function Contact({
                 </h3>
                 <div className="my-auto py-6 flex flex-col items-center max-w-sm">
                   <p className="text-muted-foreground leading-relaxed text-base">
-                    Have an idea for a project, internship opportunity, or software engineering role? Send a direct message to my Gmail inbox.
+                    Have an exciting project, internship opportunity, or collaboration in mind? I&apos;d love to hear from you. Let&apos;s connect and build something meaningful together.
                   </p>
                 </div>
               </div>
@@ -289,6 +306,7 @@ export function Contact({
                     required
                     minLength={2}
                     maxLength={100}
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -296,6 +314,28 @@ export function Contact({
                     }}
                     placeholder="Enter your name"
                     aria-invalid={status === 'error' && name.trim().length < 2 ? true : undefined}
+                    className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 transition-colors"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    Your Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    maxLength={254}
+                    autoComplete="email"
+                    value={senderEmail}
+                    onChange={(e) => {
+                      setSenderEmail(e.target.value);
+                      if (status === 'error') setStatus('idle');
+                    }}
+                    placeholder="Enter your email"
+                    aria-invalid={status === 'error' && !isValidEmail(senderEmail.trim()) ? true : undefined}
                     className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 transition-colors"
                   />
                 </div>
@@ -339,7 +379,8 @@ export function Contact({
                   <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="px-8 py-3.5 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 disabled:opacity-60 transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer"
+                    aria-busy={status === 'sending'}
+                    className="px-8 py-3.5 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer"
                   >
                     {status === 'sending' ? (
                       <>
