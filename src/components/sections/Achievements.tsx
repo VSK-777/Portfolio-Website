@@ -24,8 +24,18 @@ const FEATURED_CREDENTIAL_ORDER = [
   'Meta Front-End Developer',
 ];
 
+function formatAchievementDate(dateStr?: string, monthFormat: 'short' | 'long' = 'short'): string | null {
+  if (!dateStr) return null;
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: monthFormat,
+  });
+}
+
 export function Achievements({ achievements }: { achievements: AchievementItem[] }) {
-  const [filter, setFilter] = useState('All');
+  const [filter, setFilter] = useState('');
   const [viewMode, setViewMode] = useState<'gallery' | 'timeline'>('gallery');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -108,7 +118,7 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
           subtitle="Verified academic, Java, Spring Boot, Front-End, and Generative AI credentials alongside competitive programming awards."
         />
 
-        {/* Key Highlighted Credentials Strip (5 Core Credentials) */}
+        {/* Key Highlighted Credentials Strip (4 Core Credentials) */}
         {featuredCredentials.length > 0 && (
           <div className="mb-14 glass-panel p-6 sm:p-8 rounded-[2rem] border border-primary/20">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -126,6 +136,8 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                 const isNptelJava = cred.folderName === 'NPTEL Programming in Java';
                 const lightboxTarget = cred.previewImage || cred.image || cred.pdf;
                 const lightboxIsPdf = Boolean(!cred.previewImage && !cred.image && cred.pdf);
+                const formattedDate = formatAchievementDate(cred.data.date, 'short');
+                const verifyLink = cred.data.verificationUrl || cred.data.url;
                 return (
                   <div
                     key={cred.id}
@@ -146,12 +158,9 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                         >
                           {isNptelJava ? 'Top 1% · 99% Gold' : `Featured #${idx + 1}`}
                         </span>
-                        {cred.data.date && (
+                        {formattedDate && (
                           <span className="text-[10px] text-muted-foreground font-medium">
-                            {new Date(cred.data.date).toLocaleDateString('en-US', {
-                              year: 'numeric',
-                              month: 'short',
-                            })}
+                            {formattedDate}
                           </span>
                         )}
                       </div>
@@ -172,9 +181,9 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                           <Eye size={12} aria-hidden="true" /> Preview
                         </button>
                       )}
-                      {cred.data.verificationUrl && (
+                      {verifyLink && (
                         <a
-                          href={cred.data.verificationUrl}
+                          href={verifyLink}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Verify ${cred.data.title}`}
@@ -316,7 +325,9 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
         {viewMode === 'timeline' && (
           <div className="relative border-l-2 border-white/10 ml-4 md:ml-8 pl-8 py-4 space-y-12">
             <AnimatePresence>
-              {achievements.map((achievement, idx) => (
+              {achievements.map((achievement, idx) => {
+                const formattedTimelineDate = formatAchievementDate(achievement.data.date, 'long');
+                return (
                 <motion.div
                   key={achievement.id}
                   initial={{ opacity: 0, x: -20 }}
@@ -331,12 +342,9 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                       <span className="text-primary font-bold text-sm tracking-wider uppercase">
                         {achievement.category}
                       </span>
-                      {achievement.data.date && (
+                      {formattedTimelineDate && (
                         <span className="text-muted-foreground font-medium text-sm bg-background/50 px-3 py-1 rounded-full border border-white/5 w-fit">
-                          {new Date(achievement.data.date).toLocaleDateString('en-US', {
-                            year: 'numeric',
-                            month: 'long',
-                          })}
+                          {formattedTimelineDate}
                         </span>
                       )}
                     </div>
@@ -351,7 +359,8 @@ export function Achievements({ achievements }: { achievements: AchievementItem[]
                     </div>
                   </div>
                 </motion.div>
-              ))}
+                );
+              })}
             </AnimatePresence>
           </div>
         )}

@@ -1,20 +1,13 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
 
-const DEFAULT_SITE_URL = 'https://vajjha-sai-krishna.vercel.app';
+const LAST_MODIFIED = new Date('2026-12-21T00:00:00.000Z');
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : DEFAULT_SITE_URL);
-
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: SITE_URL,
+      lastModified: LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 1,
     },

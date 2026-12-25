@@ -29,18 +29,20 @@ export default function Home() {
   const projects = getAllProjects();
 
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <Hero personalInfo={personalInfo} />
-      <About aboutData={aboutData} stats={stats} />
-      <Skills skillsData={skillsData} />
-      <Experience expData={expData} />
-      <Projects projects={projects} />
-      <Education eduData={eduData} />
-      <Achievements achievements={achievements} />
-      <ResumePreview stats={stats} />
-      <Contact links={socialLinks} stats={stats} />
+      <main id="main-content">
+        <Hero personalInfo={personalInfo} />
+        <About aboutData={aboutData} stats={stats} />
+        <Skills skillsData={skillsData} />
+        <Experience expData={expData} />
+        <Projects projects={projects} />
+        <Education eduData={eduData} />
+        <Achievements achievements={achievements} />
+        <ResumePreview stats={stats} />
+        <Contact links={socialLinks} stats={stats} />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

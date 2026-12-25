@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,22 +21,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const DEFAULT_SITE_URL = "https://vajjha-sai-krishna.vercel.app";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : DEFAULT_SITE_URL);
+const SEO_TITLE = "Sai Krishna | Java Full Stack & AI Application Developer";
+const SEO_DESCRIPTION =
+  "Explore the portfolio of Sai Krishna, a Computer Science Engineering student specializing in Java Full Stack Development, Spring Boot, React, and AI-powered applications.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Vajjha Sai Krishna | Java Full-Stack & AI Application Developer",
-  description:
-    "B.Tech CSE undergraduate specializing in Java Full-Stack & AI Application Development with Spring Boot, REST APIs, React, TypeScript, PostgreSQL, and Generative AI integrations.",
+  metadataBase: new URL(SITE_URL),
+  title: SEO_TITLE,
+  description: SEO_DESCRIPTION,
   keywords: [
     "Vajjha Sai Krishna",
-    "Java Full-Stack Developer",
+    "Sai Krishna",
+    "Java Full Stack Developer",
     "AI Application Developer",
     "Spring Boot",
     "Spring AI",
@@ -46,7 +42,7 @@ export const metadata: Metadata = {
     "PostgreSQL",
     "Software Engineering Portfolio",
   ],
-  authors: [{ name: "Vajjha Sai Krishna", url: siteUrl }],
+  authors: [{ name: "Vajjha Sai Krishna", url: SITE_URL }],
   alternates: {
     canonical: "/",
   },
@@ -59,25 +55,33 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Vajjha Sai Krishna | Java Full-Stack & AI Application Developer",
-    description:
-      "B.Tech CSE student building secure Java/Spring Boot backends, React/TypeScript interfaces, PostgreSQL systems, and practical Generative AI applications.",
-    url: siteUrl,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    url: SITE_URL,
     siteName: "Vajjha Sai Krishna Portfolio",
+    locale: "en_US",
     type: "website",
     images: [
       {
         url: "/portfolio-assets/Profile/profile.jpeg",
-        alt: "Vajjha Sai Krishna — Java Full-Stack & AI Application Developer",
+        width: 1024,
+        height: 1024,
+        alt: "Vajjha Sai Krishna — Java Full Stack & AI Application Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vajjha Sai Krishna | Java Full-Stack & AI Application Developer",
-    description:
-      "Java Full-Stack & AI Application Development projects, verifiable backend engineering evidence, and competitive programming profile.",
-    images: ["/portfolio-assets/Profile/profile.jpeg"],
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    images: [
+      {
+        url: "/portfolio-assets/Profile/profile.jpeg",
+        width: 1024,
+        height: 1024,
+        alt: "Vajjha Sai Krishna — Java Full Stack & AI Application Developer",
+      },
+    ],
   },
 };
 
@@ -88,27 +92,49 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Vajjha Sai Krishna",
-    jobTitle: "B.Tech CSE Student | Java Full-Stack & AI Application Developer",
-    url: siteUrl,
-    email: "mailto:vajjhasaikrishna@gmail.com",
-    affiliation: {
-      "@type": "CollegeOrUniversity",
-      name: "Vasireddy Venkatadri Institute of Technology",
-    },
-    sameAs: [
-      "https://github.com/VSK-777",
-      "https://www.linkedin.com/in/vajjha-sai-krishna",
-      "https://www.codechef.com/users/v_sai_krishna",
-      "https://leetcode.com/u/VAJJHA_SAI_KRISHNA/",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: "Vajjha Sai Krishna",
+        alternateName: "Sai Krishna",
+        jobTitle: "Java Full Stack & AI Application Developer",
+        description: SEO_DESCRIPTION,
+        url: SITE_URL,
+        email: "mailto:vajjhasaikrishna@gmail.com",
+        image: `${SITE_URL}/portfolio-assets/Profile/profile.jpeg`,
+        affiliation: {
+          "@type": "CollegeOrUniversity",
+          name: "Vasireddy Venkatadri Institute of Technology",
+        },
+        sameAs: [
+          "https://github.com/VSK-777",
+          "https://www.linkedin.com/in/vajjha-sai-krishna",
+          "https://www.codechef.com/users/v_sai_krishna",
+          "https://leetcode.com/u/VAJJHA_SAI_KRISHNA/",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SEO_TITLE,
+        description: SEO_DESCRIPTION,
+        inLanguage: "en-US",
+        publisher: {
+          "@id": `${SITE_URL}/#person`,
+        },
+      },
     ],
   };
 
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        <Script id="json-ld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

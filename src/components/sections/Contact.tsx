@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, Send, Terminal, Code2, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Mail, Send, Terminal, Code2, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { SectionIntro } from '@/components/ui/SectionIntro';
 import type { MarkdownDocument, ProfileStats } from '@/lib/content';
 
@@ -57,12 +57,6 @@ export function Contact({
     return match ? match[1] : '';
   };
 
-  const getPhone = () => {
-    if (!links || !links.content) return '';
-    const match = links.content.match(/\[.*?\]\((tel:.*?)\)/i);
-    return match ? match[1] : '';
-  };
-
   const getEmail = () => {
     if (!links || !links.content) return '';
     const match = links.content.match(/\[.*?\]\((mailto:.*?)\)/i);
@@ -71,7 +65,6 @@ export function Contact({
 
   const github = getLink('github');
   const linkedin = getLink('linkedin');
-  const phone = getPhone();
   const email = getEmail();
   const leetcode = getLink('leetcode');
   const codechef = getLink('codechef');
@@ -79,6 +72,7 @@ export function Contact({
   const emailAddress = email.replace('mailto:', '');
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
 
@@ -105,7 +99,7 @@ export function Contact({
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: trimmedName, message: trimmedMessage }),
+        body: JSON.stringify({ name: trimmedName, message: trimmedMessage, website }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -117,6 +111,7 @@ export function Contact({
       setFeedback(data.message || 'Message sent directly to Gmail.');
       setName('');
       setMessage('');
+      setWebsite('');
     } catch {
       setStatus('error');
       setFeedback('Network error while sending message.');
@@ -135,7 +130,7 @@ export function Contact({
           subtitle="Open to Java Full-Stack, Backend, and AI-integrated Software Engineering internship opportunities."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {email && (
             <motion.a
               href={email}
@@ -194,25 +189,6 @@ export function Contact({
               </div>
               <h3 className="text-xl font-bold mb-2 z-10">GitHub</h3>
               <p className="text-muted-foreground font-medium z-10">github.com/VSK-777</p>
-            </motion.a>
-          )}
-
-          {phone && (
-            <motion.a
-              href={phone}
-              aria-label={`Call ${phone.replace('tel:', '')}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="glass-panel p-8 rounded-[2rem] flex flex-col items-center justify-center text-center group hover:border-green-500/50 hover:bg-green-500/5 transition-all duration-300 hover:-translate-y-2 cursor-pointer relative overflow-hidden h-full"
-            >
-              <div className="absolute inset-0 bg-green-500/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 rounded-[2rem]" />
-              <div className="w-16 h-16 bg-green-500/10 rounded-2xl flex items-center justify-center text-green-500 mb-6 group-hover:scale-110 group-hover:-rotate-6 transition-transform z-10 border border-green-500/20">
-                <Phone size={32} aria-hidden="true" />
-              </div>
-              <h3 className="text-xl font-bold mb-2 z-10">Phone</h3>
-              <p className="text-muted-foreground font-medium z-10">{phone.replace('tel:', '')}</p>
             </motion.a>
           )}
 
@@ -282,19 +258,39 @@ export function Contact({
               </div>
 
               <form onSubmit={handleSubmit} className="lg:col-span-7 flex flex-col gap-4 w-full" noValidate>
+                {/* Honeypot field for bot protection */}
+                <div className="absolute -left-[9999px] opacity-0 pointer-events-none h-0 w-0 overflow-hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
+                </div>
+
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Your Name
                   </label>
                   <input
                     id="contact-name"
+                    name="name"
                     type="text"
                     required
                     minLength={2}
                     maxLength={100}
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (status === 'error') setStatus('idle');
+                    }}
                     placeholder="Enter your name"
+                    aria-invalid={status === 'error' && name.trim().length < 2 ? true : undefined}
                     className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 transition-colors"
                   />
                 </div>
@@ -305,13 +301,18 @@ export function Contact({
                   </label>
                   <textarea
                     id="contact-message"
+                    name="message"
                     required
                     minLength={3}
                     maxLength={3000}
                     rows={3}
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (status === 'error') setStatus('idle');
+                    }}
                     placeholder="Write your message..."
+                    aria-invalid={status === 'error' && message.trim().length < 3 ? true : undefined}
                     className="w-full px-4 py-3 rounded-xl bg-background/60 border border-white/10 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 transition-colors resize-none"
                   />
                 </div>
@@ -319,12 +320,12 @@ export function Contact({
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                   <div className="flex-1 min-w-[200px]" aria-live="polite">
                     {status === 'success' && (
-                      <p className="text-sm text-green-400 flex items-center gap-2 font-medium">
+                      <p role="status" className="text-sm text-green-400 flex items-center gap-2 font-medium">
                         <CheckCircle2 size={16} className="shrink-0" aria-hidden="true" /> {feedback}
                       </p>
                     )}
                     {status === 'error' && (
-                      <p className="text-sm text-amber-400 flex items-center gap-2 font-medium">
+                      <p role="alert" className="text-sm text-amber-400 flex items-center gap-2 font-medium">
                         <AlertCircle size={16} className="shrink-0" aria-hidden="true" /> {feedback}
                       </p>
                     )}

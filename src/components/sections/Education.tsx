@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { PremiumMarkdown, highlightKeywords } from '@/lib/markdown';
 import { GraduationCap, Calendar, Award } from 'lucide-react';
 
@@ -8,6 +8,8 @@ import { SectionIntro } from '@/components/ui/SectionIntro';
 import type { MarkdownDocument } from '@/lib/content';
 
 export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
+  const prefersReducedMotion = useReducedMotion();
+
   if (!eduData) return null;
 
   // Robust Markdown Parser for Education
@@ -83,7 +85,7 @@ export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
   const { introText, schools, isSuccess } = parseEducation(eduData.content);
 
   return (
-    <section id="education" className="py-32 relative bg-card/30">
+    <section id="education" className="py-28 lg:py-32 relative bg-card/30">
       <div className="section-container">
         <SectionIntro 
           label="Academic Foundation"
@@ -94,28 +96,28 @@ export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
         {isSuccess ? (
           <div className="max-w-5xl mx-auto">
             {introText && (
-               <PremiumMarkdown content={introText} className="mb-12 text-right" />
+               <PremiumMarkdown content={introText} className="mb-12 text-left" />
             )}
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 auto-rows-fr">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 auto-rows-fr">
               {schools.map((school, index) => (
                 <motion.div 
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className={`glass-panel p-8 rounded-[2rem] hover:border-secondary/30 transition-all duration-500 relative overflow-hidden group h-full flex flex-col justify-center ${index === 0 ? 'md:col-span-2' : ''}`}
+                  transition={prefersReducedMotion ? { duration: 0 } : { delay: index * 0.1 }}
+                  className={`glass-panel p-6 sm:p-8 rounded-[2rem] hover:border-secondary/30 transition-all duration-500 relative overflow-hidden group h-full flex flex-col justify-center ${index === 0 ? 'md:col-span-2' : ''}`}
                 >
                   <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/20 transition-colors duration-500"></div>
                   
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-                    <div>
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 bg-background/50 rounded-xl flex items-center justify-center text-secondary border border-white/5">
-                          <GraduationCap size={20} />
+                    <div className="min-w-0">
+                      <div className="flex items-start sm:items-center gap-3 mb-4">
+                        <div className="w-10 h-10 bg-background/50 rounded-xl flex items-center justify-center text-secondary border border-white/5 shrink-0">
+                          <GraduationCap size={20} aria-hidden="true" />
                         </div>
-                        <h3 className="text-2xl font-bold text-foreground">
+                        <h3 className="text-xl sm:text-2xl font-bold text-foreground">
                           {school.degree.includes('(Class ') ? (
                             <>
                               {school.degree.slice(0, school.degree.indexOf(' (Class '))}
@@ -129,10 +131,10 @@ export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
                         </h3>
                       </div>
                       
-                      <div className="text-primary font-medium text-lg mb-2">{school.institution}</div>
+                      <div className="text-primary font-medium text-base sm:text-lg mb-2">{school.institution}</div>
                       
                       <div className="flex items-center gap-2 text-muted-foreground text-sm mb-6">
-                         <Calendar size={14} />
+                         <Calendar size={14} aria-hidden="true" />
                          {school.date}
                       </div>
                       
@@ -156,7 +158,7 @@ export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
                     
                     {school.score && (
                       <div className="shrink-0 glass-panel px-6 py-6 rounded-2xl border-secondary/20 bg-secondary/5 flex flex-col items-center justify-center gap-1 md:w-[190px] md:min-h-[126px] text-center">
-                        <Award size={24} className="text-secondary mb-2" />
+                        <Award size={24} className="text-secondary mb-2" aria-hidden="true" />
                         <span className="text-xs text-muted-foreground uppercase tracking-wider font-bold">Achievement</span>
                         <span className="text-xl font-bold text-foreground">{highlightKeywords(school.score)}</span>
                       </div>
@@ -168,11 +170,11 @@ export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
           </div>
         ) : (
           <motion.div 
-            initial={{ opacity: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="glass-panel p-10 rounded-[2.5rem] border-r-4 border-r-secondary"
+            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.5, delay: 0.2 }}
+            className="glass-panel p-6 sm:p-10 rounded-[2.5rem] border-r-4 border-r-secondary"
           >
             <PremiumMarkdown content={eduData.content} />
           </motion.div>

@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import {
@@ -79,7 +79,7 @@ function ArchitectureDiagram({
 
   return (
     <div
-      className="w-full h-full rounded-2xl bg-[#070B14] border border-white/10 p-3 flex flex-col justify-between gap-1.5"
+      className="w-full h-full rounded-2xl bg-[#070B14] border border-white/10 p-3 flex flex-col justify-between gap-1.5 overflow-y-auto"
       aria-label={`${projectName} source-verified system architecture diagram`}
     >
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground pb-1 border-b border-white/5">
@@ -173,7 +173,7 @@ function ProjectVisualPreview({ project }: { project: ProjectItem }) {
         )}
       </div>
 
-      <div className="relative min-h-[245px] sm:min-h-[260px] w-full rounded-2xl overflow-hidden border border-white/10 bg-[#070B14]">
+      <div className="relative h-[272px] sm:h-[284px] shrink-0 w-full rounded-2xl overflow-hidden border border-white/10 bg-[#070B14]">
         {viewTab === 'preview' && activeShot ? (
           <>
             <Image
@@ -213,25 +213,96 @@ function ProjectVisualPreview({ project }: { project: ProjectItem }) {
   );
 }
 
+const PRIORITY_PROJECT_ORDER = ['ArogyaMitra', 'AI Algo Coach', 'VSK AI Connect'];
+
 export function Projects({ projects }: { projects: ProjectItem[] }) {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [modalShotIdx, setModalShotIdx] = useState(0);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  const orderedProjects = React.useMemo(() => {
+    if (!projects) return [];
+    return [...projects].sort((a, b) => {
+      const idxA = PRIORITY_PROJECT_ORDER.indexOf(a.name);
+      const idxB = PRIORITY_PROJECT_ORDER.indexOf(b.name);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return 0;
+    });
+  }, [projects]);
 
   const openProjectModal = (project: ProjectItem) => {
+    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setModalShotIdx(0);
     setSelectedProject(project);
   };
 
   useEffect(() => {
     if (!selectedProject) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedProject(null);
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const frameId = window.requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
+
+    const getFocusableElements = () => {
+      if (!modalRef.current) return [];
+      const selector =
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      return Array.from(modalRef.current.querySelectorAll<HTMLElement>(selector)).filter(
+        (el) => el.getClientRects().length > 0
+      );
     };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setSelectedProject(null);
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const focusable = getFocusableElements();
+        if (focusable.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (e.shiftKey) {
+          if (!active || active === first || !modalRef.current?.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (!active || active === last || !modalRef.current?.contains(active)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+        previousFocusRef.current.focus();
+      }
+      previousFocusRef.current = null;
+    };
   }, [selectedProject]);
 
-  if (!projects || projects.length === 0) return null;
+  if (!orderedProjects || orderedProjects.length === 0) return null;
 
   return (
     <section id="projects" className="py-28 lg:py-32 relative">
@@ -244,7 +315,7 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
 
         {/* Uniform Balanced Showcase Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 auto-rows-fr">
-          {projects.map((project, index) => {
+          {orderedProjects.map((project, index) => {
             const meta = project.description.data;
             const title = String(meta.title || project.name);
             const category = String(meta.category || 'Software Engineering');
@@ -422,12 +493,14 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
               onClick={() => setSelectedProject(null)}
             />
             <motion.div
+              ref={modalRef}
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 16 }}
               className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-panel p-6 sm:p-10 rounded-[2rem] z-10 border border-white/15 shadow-2xl"
             >
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details modal"
@@ -512,6 +585,44 @@ export function Projects({ projects }: { projects: ProjectItem[] }) {
                   />
                 )}
               </div>
+
+              {/* Problem, Objective & My Contribution */}
+              {(Boolean(selectedProject.description.data.problem) ||
+                Boolean(selectedProject.description.data.objective) ||
+                Boolean(selectedProject.description.data.contribution)) && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6 text-xs">
+                  {Boolean(selectedProject.description.data.problem) && (
+                    <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                      <span className="font-bold text-foreground uppercase tracking-wider text-[10px] block mb-1.5">
+                        Problem Statement
+                      </span>
+                      <p className="text-muted-foreground leading-relaxed">
+                        {String(selectedProject.description.data.problem)}
+                      </p>
+                    </div>
+                  )}
+                  {Boolean(selectedProject.description.data.objective) && (
+                    <div className="p-4 rounded-2xl bg-secondary/[0.05] border border-secondary/20">
+                      <span className="font-bold text-secondary uppercase tracking-wider text-[10px] block mb-1.5">
+                        Objective
+                      </span>
+                      <p className="text-muted-foreground leading-relaxed">
+                        {String(selectedProject.description.data.objective)}
+                      </p>
+                    </div>
+                  )}
+                  {Boolean(selectedProject.description.data.contribution) && (
+                    <div className="p-4 rounded-2xl bg-primary/[0.05] border border-primary/20">
+                      <span className="font-bold text-blue-300 uppercase tracking-wider text-[10px] block mb-1.5">
+                        My Contribution
+                      </span>
+                      <p className="text-muted-foreground leading-relaxed">
+                        {String(selectedProject.description.data.contribution)}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Team / Scope Clarification */}
               {selectedProject.description.data.team_context && (

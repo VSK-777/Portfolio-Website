@@ -30,18 +30,19 @@ export function ResumePreview({ stats }: { stats: ProfileStats }) {
 
             <div className="aspect-[1/1.414] bg-white rounded-lg shadow-2xl overflow-hidden relative border-8 border-white/10 group">
               <Image
-                src="/portfolio-assets/VSK Resume Preview.png"
+                src="/portfolio-assets/VSK%20Resume%20Preview.png"
                 alt="Vajjha Sai Krishna Resume Preview"
-                fill
+                width={1240}
+                height={1754}
                 quality={50}
-                className="object-cover object-top transition-all duration-500 blur-[2.5px] group-hover:blur-[4px]"
+                className="w-full h-full object-cover object-top transition-all duration-500 blur-[2.5px] group-hover:blur-[4px]"
                 sizes="(max-width: 1024px) 92vw, 568px"
               />
               <div className="absolute inset-0 bg-slate-950/15 group-hover:bg-slate-950/35 transition-colors z-10 duration-500" />
 
               {/* Accessible overlay CTA */}
               <a
-                href="/portfolio-assets/VSK Resume.pdf"
+                href="/portfolio-assets/VSK%20Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open full resume PDF in a new tab"
@@ -116,17 +117,19 @@ export function ResumePreview({ stats }: { stats: ProfileStats }) {
 
             <div className="flex flex-col sm:flex-row gap-4">
               <a
-                href="/portfolio-assets/VSK Resume.pdf"
+                href="/portfolio-assets/VSK%20Resume.pdf"
                 download="Vajjha_Sai_Krishna_Resume.pdf"
+                aria-label="Download Vajjha Sai Krishna resume as PDF"
                 className="flex items-center justify-center gap-3 px-8 py-4 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-[0_0_30px_rgba(59,130,246,0.3)] hover:shadow-[0_0_40px_rgba(59,130,246,0.5)] hover:-translate-y-1 group"
               >
                 <Download size={20} className="group-hover:translate-y-1 transition-transform" aria-hidden="true" />
                 Download Resume
               </a>
               <a
-                href="/portfolio-assets/VSK Resume.pdf"
+                href="/portfolio-assets/VSK%20Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="View full resume PDF in a new tab"
                 className="flex items-center justify-center gap-3 px-8 py-4 glass-panel rounded-2xl font-bold hover:bg-white/10 transition-all hover:-translate-y-1 border border-white/10"
               >
                 <Eye size={20} aria-hidden="true" />

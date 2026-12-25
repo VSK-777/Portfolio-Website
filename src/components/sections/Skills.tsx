@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Database, Layout, Server, Wrench, Binary, Layers, Sparkles, ShieldCheck } from 'lucide-react';
+import { Code2, Database, Layout, Server, Wrench, Binary, Layers, Sparkles, ShieldCheck, Cloud } from 'lucide-react';
 import { SectionIntro } from '@/components/ui/SectionIntro';
 import type { MarkdownDocument } from '@/lib/content';
 
@@ -18,6 +18,7 @@ const getCategoryIcon = (title: string) => {
   if (t.includes('backend')) return <Server size={24} aria-hidden="true" />;
   if (t.includes('frontend')) return <Layout size={24} aria-hidden="true" />;
   if (t.includes('database') || t.includes('infrastructure')) return <Database size={24} aria-hidden="true" />;
+  if (t.includes('devops') || t.includes('cloud')) return <Cloud size={24} aria-hidden="true" />;
   if (t.includes('generative') || t.includes('ai')) return <Sparkles size={24} aria-hidden="true" />;
   if (t.includes('testing') || t.includes('monitoring')) return <ShieldCheck size={24} aria-hidden="true" />;
   if (t.includes('tool')) return <Wrench size={24} aria-hidden="true" />;

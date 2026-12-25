@@ -4,6 +4,7 @@ category: "Real-Time Messaging · TechnoHacks Task 6"
 status: "Internship Capstone Deliverable"
 short_description: "TechnoHacks Internship Task 6 capstone featuring multi-room Netty Socket.IO messaging, live presence tracking, and a stateful Groq Llama 3.3 REST AI assistant."
 problem: "Standard HTTP polling creates lag in collaborative chat rooms, while stateless LLM calls lose conversational history across direct messaging workflows."
+objective: "Provide low-latency multi-room Socket.IO messaging with JWT handshake security and stateful Groq Llama 3.3 conversational assistance."
 contribution: "Sole developer for TechnoHacks Solutions Task 6: implemented the Java 21 / Spring Boot 4.1 REST & Netty Socket.IO server, JWT WebSocket handshake authentication, RestTemplate-based Groq Llama 3.3 + sliding-context MemoryService, PostgreSQL entities, and React UI."
 team_context: "Built as Task 6 (flagship capstone) during the TechnoHacks Solutions internship (May–Jun 2026); featured here as a standalone full-stack architecture alongside the internship summary."
 architecture:

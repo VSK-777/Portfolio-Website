@@ -2,9 +2,60 @@ import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
 const DEFAULT_GMAIL = 'vajjhasaikrishna@gmail.com';
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+
+const ipRateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get('x-forwarded-for');
+  if (forwarded) {
+    const firstIp = forwarded.split(',')[0]?.trim();
+    if (firstIp) return firstIp;
+  }
+  return request.headers.get('x-real-ip')?.trim() || 'unknown';
+}
+
+function isRateLimited(ip: string): { limited: boolean; retryAfterSeconds: number } {
+  const now = Date.now();
+
+  if (ipRateLimitMap.size > 500) {
+    for (const [key, entry] of ipRateLimitMap.entries()) {
+      if (entry.resetAt <= now) {
+        ipRateLimitMap.delete(key);
+      }
+    }
+  }
+
+  const existing = ipRateLimitMap.get(ip);
+  if (!existing || existing.resetAt <= now) {
+    ipRateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return { limited: false, retryAfterSeconds: 0 };
+  }
+
+  if (existing.count >= RATE_LIMIT_MAX_REQUESTS) {
+    const retryAfterSeconds = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
+    return { limited: true, retryAfterSeconds };
+  }
+
+  existing.count += 1;
+  return { limited: false, retryAfterSeconds: 0 };
+}
 
 export async function POST(request: Request) {
   try {
+    const clientIp = getClientIp(request);
+    const { limited, retryAfterSeconds } = isRateLimited(clientIp);
+    if (limited) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please wait a few minutes before trying again.' },
+        {
+          status: 429,
+          headers: { 'Retry-After': String(retryAfterSeconds) },
+        }
+      );
+    }
+
     let body: unknown;
     try {
       body = await request.json();
@@ -12,19 +63,26 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
     }
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return NextResponse.json({ error: 'Name and message are required.' }, { status: 400 });
     }
 
-    const rawName = (body as { name?: unknown }).name;
-    const rawMessage = (body as { message?: unknown }).message;
+    const payload = body as { name?: unknown; message?: unknown; website?: unknown };
+
+    // Honeypot field: silently succeed without sending email when filled by bots
+    if (typeof payload.website === 'string' && payload.website.trim().length > 0) {
+      return NextResponse.json({ ok: true, message: 'Message sent directly to Gmail.' });
+    }
+
+    const rawName = payload.name;
+    const rawMessage = payload.message;
 
     if (typeof rawName !== 'string' || typeof rawMessage !== 'string') {
       return NextResponse.json({ error: 'Name and message must be valid text.' }, { status: 400 });
     }
 
-    const safeName = rawName.replace(/[\r\n]+/g, ' ').trim();
-    const safeMessage = rawMessage.trim();
+    const safeName = rawName.replace(/[\x00-\x1F\x7F]+/g, ' ').trim();
+    const safeMessage = rawMessage.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '').trim();
 
     if (safeName.length < 2 || safeName.length > 100) {
       return NextResponse.json({ error: 'Please enter a valid name (2–100 characters).' }, { status: 400 });
@@ -40,14 +98,14 @@ export async function POST(request: Request) {
 
     if (!gmailUser.toLowerCase().endsWith('@gmail.com') || !toEmail.toLowerCase().endsWith('@gmail.com')) {
       return NextResponse.json(
-        { error: 'Only Gmail addresses are supported for direct mail delivery.' },
-        { status: 400 }
+        { error: 'Contact email delivery is currently unavailable.' },
+        { status: 503 }
       );
     }
 
     if (!gmailPass) {
       return NextResponse.json(
-        { error: 'Gmail delivery is not configured yet. Please add GMAIL_APP_PASSWORD in .env.local.' },
+        { error: 'Contact email delivery is currently unavailable. Please reach out via email or LinkedIn directly.' },
         { status: 503 }
       );
     }
@@ -80,7 +138,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Error sending Gmail contact message:', error);
     return NextResponse.json(
-      { error: 'Unable to send email via Gmail. Please check your Gmail App Password configuration.' },
+      { error: 'Unable to send your message right now. Please try again later or email directly.' },
       { status: 500 }
     );
   }

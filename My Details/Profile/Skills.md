@@ -1,16 +1,16 @@
 ---
 title: "Skills"
 ---
-# Programming Languages & Computer Science
+# Programming Languages
 - Java [Projects]
 - SQL [Projects]
 - Python [Working]
+- TypeScript [Projects]
+- JavaScript [Projects]
 - Data Structures & Algorithms [Projects]
 - Object-Oriented Programming [Projects]
-- System Design Fundamentals [Working]
 
-# Backend Engineering
-- Java [Projects]
+# Backend Development
 - Spring Boot [Projects]
 - Spring Security [Projects]
 - Spring Data JPA [Projects]
@@ -23,12 +23,14 @@ title: "Skills"
 - Resilience4j [Projects]
 - Bucket4j [Projects]
 - Caffeine [Projects]
-- OpenAPI / Swagger [Tools]
+- JUnit 5 [Projects]
+- Mockito [Working]
+- Testcontainers [Projects]
+- System Design Fundamentals [Working]
+- OWASP HTML Sanitizer [Tools]
 
-# Frontend Engineering
+# Frontend Development
 - React [Projects]
-- TypeScript [Projects]
-- JavaScript [Projects]
 - Vite [Projects]
 - Tailwind CSS [Projects]
 - HTML5 [Projects]
@@ -36,18 +38,14 @@ title: "Skills"
 - Recharts [Projects]
 - Responsive UI Development [Projects]
 
-# Databases & Infrastructure
+# Databases
 - PostgreSQL [Projects]
 - MySQL [Projects]
 - H2 [Projects]
 - Neon [Tools]
 - Supabase Storage [Projects]
-- Docker [Tools]
-- Docker Compose [Tools]
-- Vercel [Tools]
-- Render [Tools]
 
-# Generative AI & AI Application Development
+# AI Application Development
 - Spring AI [Projects]
 - LangChain4j [Projects]
 - Groq API (Llama 3.1/3.3, Whisper) [Projects]
@@ -55,17 +53,20 @@ title: "Skills"
 - Prompt Engineering [Working]
 - Responsible AI Fundamentals [Working]
 
-# Testing, Monitoring & Development Tools
-- JUnit 5 [Projects]
-- Mockito [Working]
-- Testcontainers [Projects]
+# DevOps & Cloud
+- Docker [Tools]
+- Docker Compose [Tools]
+- Vercel [Tools]
+- Render [Tools]
 - Spring Boot Actuator [Tools]
 - Prometheus / Micrometer [Tools]
-- OWASP HTML Sanitizer [Tools]
+- Linux [Working]
+
+# Tools
 - Git [Tools]
 - GitHub [Tools]
 - Maven [Tools]
 - Postman [Tools]
+- OpenAPI / Swagger [Tools]
 - IntelliJ IDEA [Tools]
 - VS Code [Tools]
-- Linux [Working]

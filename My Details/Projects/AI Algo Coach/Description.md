@@ -4,6 +4,7 @@ category: "AI EdTech · Individual Full-Stack"
 status: "Live Deployed Full-Stack"
 short_description: "Individual Java 25 & Spring Boot 4.1 competitive programming analytics and Resilience4j-guarded Spring AI mentorship platform."
 problem: "Competitive programmers frequently plateau because raw Codeforces submission logs do not clearly surface weak algorithmic tags, rating trends, or structured weekly drills."
+objective: "Transform raw Codeforces submission and contest history into interactive algorithmic analytics and fault-tolerant Spring AI training plans."
 contribution: "Sole developer responsible for the Java 25 Virtual Threads backend, Spring Security JWT filter chain, Resilience4j/Bucket4j protection, Spring AI + Groq Llama 3.1 mentor prompts, Flyway Neon PostgreSQL schema, 8 JUnit/Testcontainers tests, and React 19 + Recharts frontend."
 architecture:
   - "React 19 + Vite + 4 Recharts Views (Vercel)"

@@ -9,7 +9,7 @@ const KEYWORDS = [
   'ArogyaMitra',
   'VSK AI Connect',
   'VVIT Internal Hackathon',
-  'Top 39',
+  'Top 40',
   'Topper 1%',
   '2,337 problems',
   '263 problems',

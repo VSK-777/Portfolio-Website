@@ -23,6 +23,13 @@ function CategoryIcon({ category }: { category: string }) {
   }
 }
 
+function formatCardDate(dateStr?: string): string | null {
+  if (!dateStr) return null;
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+}
+
 export function AchievementCard({ achievement, onClickImage }: AchievementCardProps) {
   const { category, data, image, badgeImage, previewImage, pdf } = achievement;
   const isFeatured = data.featured === true || data.featured === 'true';
@@ -31,6 +38,8 @@ export function AchievementCard({ achievement, onClickImage }: AchievementCardPr
   const hasMedia = Boolean(cardImage || pdf);
   const lightboxTarget = pdf && !badgeImage && !image ? pdf : badgeImage || image || pdf;
   const lightboxIsPdf = Boolean(pdf && !badgeImage && !image);
+  const formattedDate = formatCardDate(data.date);
+  const verifyLink = data.verificationUrl || data.url;
 
   return (
     <motion.div
@@ -99,9 +108,9 @@ export function AchievementCard({ achievement, onClickImage }: AchievementCardPr
           <span className="text-xs font-bold tracking-wider uppercase text-muted-foreground truncate">
             {category}
           </span>
-          {data.date && (
+          {formattedDate && (
             <span className="text-xs text-muted-foreground ml-auto bg-white/5 px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">
-              {new Date(data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
+              {formattedDate}
             </span>
           )}
         </div>
@@ -144,9 +153,9 @@ export function AchievementCard({ achievement, onClickImage }: AchievementCardPr
             </div>
           )}
 
-          {data.verificationUrl && (
+          {verifyLink && (
             <a
-              href={data.verificationUrl}
+              href={verifyLink}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Verify ${data.title} credential`}
