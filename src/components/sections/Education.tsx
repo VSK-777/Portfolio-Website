@@ -56,7 +56,13 @@ export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
         const semesterPerformances: {sem: string, sgpa: string}[] = [];
 
         for (const b of bullets) {
-           if (b.toLowerCase().includes('cgpa') || b.toLowerCase().includes('secured') || b.toLowerCase().includes('percentage')) {
+           if (
+             b.toLowerCase().includes('cgpa') ||
+             b.toLowerCase().includes('secured') ||
+             b.toLowerCase().includes('percentage') ||
+             b.toLowerCase().startsWith('**status') ||
+             b.toLowerCase().startsWith('status:')
+           ) {
              score = b.replace(/\*\*(.*?)\*\*/g, '$1').trim();
            } else if (b.toLowerCase().includes('semester performance')) {
              const text = b.replace(/\*\*(.*?)\*\*/g, '').replace(':', '').trim();

@@ -8,8 +8,9 @@ title: "Education"
 - Relevant Coursework: Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks, Artificial Intelligence, Cryptography & Network Security
 
 ## Minor Degree in Quantum Computing
-**Vasireddy Venkatadri Institute of Technology (VVIT), Guntur** | *Currently Pursuing*
-- Focus: Quantum Computing fundamentals alongside core B.Tech CSE studies
+**Vasireddy Venkatadri Institute of Technology (VVIT), Guntur** | *Course QT-01 · III Year I Semester*
+- **Status:** Currently Pursuing
+- Relevant Coursework: Quantum Physics, Quantum Mechanics (Schrödinger Equations, Hilbert Space & Dirac Notation), Qubits & Quantum Gates (Pauli X/Y/Z, Hadamard, CNOT, Toffoli), Multi-Qubit Circuits (Teleportation & Superdense Coding), Quantum Communications & QKD (BB84, E91, B92)
 
 ## Intermediate (Class XII)
 **V.J. Junior College, Mangalagiri** | *2022 - 2024*
