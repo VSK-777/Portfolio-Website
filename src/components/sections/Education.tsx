@@ -68,7 +68,7 @@ export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
                }
              }
            } else {
-             remainingBullets.push(b);
+             remainingBullets.push(b.replace(/\*\*/g, ''));
            }
         }
 
@@ -107,7 +107,9 @@ export function Education({ eduData }: { eduData: MarkdownDocument | null }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={prefersReducedMotion ? { duration: 0 } : { delay: index * 0.1 }}
-                  className={`glass-panel p-6 sm:p-8 rounded-[2rem] hover:border-secondary/30 transition-all duration-500 relative overflow-hidden group h-full flex flex-col justify-center ${index === 0 ? 'md:col-span-2' : ''}`}
+                  className={`glass-panel p-6 sm:p-8 rounded-[2rem] hover:border-secondary/30 transition-all duration-500 relative overflow-hidden group h-full flex flex-col justify-center ${
+                    index === 0 || school.degree.toLowerCase().includes('minor') ? 'md:col-span-2' : ''
+                  }`}
                 >
                   <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/20 transition-colors duration-500"></div>
                   

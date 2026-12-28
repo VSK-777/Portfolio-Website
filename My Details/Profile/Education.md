@@ -9,7 +9,7 @@ title: "Education"
 
 ## Minor Degree in Quantum Computing
 **Vasireddy Venkatadri Institute of Technology (VVIT), Guntur** | *Currently Pursuing*
-- **Focus:** Quantum Computing fundamentals alongside core B.Tech CSE studies
+- Focus: Quantum Computing fundamentals alongside core B.Tech CSE studies
 
 ## Intermediate (Class XII)
 **V.J. Junior College, Mangalagiri** | *2022 - 2024*
