@@ -141,43 +141,6 @@ export function Skills({ skillsData }: { skillsData: MarkdownDocument | null }) 
             </motion.div>
           ))}
         </motion.div>
-
-        {/* Concise Project-Evidence Traceability */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5 text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground/90">Verified Source Evidence:</span>
-          <a
-            href="https://github.com/VSK-777/ArogyaMitra"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-foreground/90 transition-colors"
-          >
-            ArogyaMitra
-          </a>
-          <a
-            href="https://github.com/VSK-777/AIAlgoCoach"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-foreground/90 transition-colors"
-          >
-            AIAlgoCoach
-          </a>
-          <a
-            href="https://github.com/VSK-777/TechnoHacks-Internship"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-foreground/90 transition-colors"
-          >
-            TechnoHacks / VSK AI Connect
-          </a>
-          <a
-            href="https://github.com/VSK-777/InternSpark-Internship"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-foreground/90 transition-colors"
-          >
-            InternSpark
-          </a>
-        </div>
       </div>
     </section>
   );
