@@ -5,7 +5,7 @@ title: "Education"
 **Vasireddy Venkatadri Institute of Technology (VVIT), Guntur** | *2024 - 2028 (3rd Year / 3-2)*
 - **CGPA:** 8.86
 - **Semester Performance:** 1st Sem (9.1 SGPA), 2nd Sem (9.39 SGPA), 3rd Sem (8.24 SGPA), 4th Sem (8.7 SGPA)
-- Relevant Coursework: Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks, Artificial Intelligence, Cryptography & Network Security
+- Relevant Coursework: Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks, Artificial Intelligence, Cryptography & Network Security, Quantum Computing (Currently Studying)
 
 ## Intermediate (Class XII)
 **V.J. Junior College, Mangalagiri** | *2022 - 2024*
