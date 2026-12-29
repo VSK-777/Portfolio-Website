@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0B1120;
+  --color-background: #0D1933;
   --color-foreground: #F8FAFC;
-  --color-card: #111827;
+  --color-card: #132345;
   --color-card-foreground: #F8FAFC;
-  --color-popover: #111827;
+  --color-popover: #132345;
   --color-popover-foreground: #F8FAFC;
   --color-primary: #2563EB;
   --color-primary-foreground: #ffffff;
   --color-secondary: #22D3EE;
-  --color-secondary-foreground: #0B1120;
-  --color-muted: #1E293B;
+  --color-secondary-foreground: #0D1933;
+  --color-muted: #182B52;
   --color-muted-foreground: #94A3B8;
-  --color-accent: #1E293B;
+  --color-accent: #182B52;
   --color-accent-foreground: #F8FAFC;
   --color-destructive: #ef4444;
   --color-destructive-foreground: #ffffff;
-  --color-border: #334155;
-  --color-input: #334155;
-  --color-ring: #3B82F6;
+  --color-border: #264173;
+  --color-input: #264173;
+  --color-ring: #38BDF8;
   --radius: 0.75rem;
 }
 
@@ -85,15 +85,15 @@
 
 @layer components {
   .glass-panel {
-    background-color: rgb(17 24 39 / 0.8);
+    background: linear-gradient(145deg, rgb(22 39 74 / 0.88), rgb(14 27 54 / 0.92));
     backdrop-filter: blur(12px);
-    border: 1px solid rgb(255 255 255 / 0.1);
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    border: 1px solid rgb(56 189 248 / 0.16);
+    box-shadow: 0 20px 40px -12px rgb(2 6 23 / 0.55);
   }
   .gradient-text {
     color: transparent;
     background-clip: text;
-    background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+    background-image: linear-gradient(to right, #38BDF8, #3B82F6);
   }
   .section-container {
     max-width: 80rem;
@@ -101,6 +101,65 @@
     margin-right: auto;
     padding-left: clamp(1rem, 4vw, 1.5rem);
     padding-right: clamp(1rem, 4vw, 1.5rem);
+  }
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-beam-rotate {
+  from {
+    --border-angle: 0deg;
+  }
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.portrait-border-beam-bloom,
+.portrait-border-beam-core {
+  --beam-duration: 10s;
+  --beam-width: 1.5px;
+  --beam-bloom-width: 3.5px;
+  --beam-blur: 7px;
+  --beam-bloom-opacity: 0.65;
+  --beam-gradient: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg 225deg,
+    rgba(29, 78, 216, 0.06) 252deg,
+    rgba(37, 99, 235, 0.45) 285deg,
+    #2563eb 310deg,
+    #38bdf8 332deg,
+    rgba(103, 232, 249, 0.85) 344deg,
+    rgba(56, 189, 248, 0.25) 354deg,
+    transparent 360deg
+  );
+  background: var(--beam-gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: border-beam-rotate var(--beam-duration) linear infinite;
+  will-change: transform;
+}
+
+.portrait-border-beam-core {
+  padding: var(--beam-width);
+}
+
+.portrait-border-beam-bloom {
+  padding: var(--beam-bloom-width);
+  filter: blur(var(--beam-blur));
+  opacity: var(--beam-bloom-opacity);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-border-beam-bloom,
+  .portrait-border-beam-core {
+    animation: none;
+    --border-angle: 45deg;
   }
 }
 

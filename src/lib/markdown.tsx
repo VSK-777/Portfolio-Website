@@ -38,7 +38,7 @@ export function highlightKeywords(text: string) {
         const isKeyword = sortedKeywords.some((k) => k.toLowerCase() === part.toLowerCase());
         if (isKeyword) {
           return (
-            <span key={i} className="text-primary font-medium">
+            <span key={i} className="text-[#38BDF8] font-semibold">
               {part}
             </span>
           );
@@ -64,7 +64,7 @@ export function PremiumMarkdown({
         compact
           ? 'prose-sm md:prose-base prose-p:leading-relaxed prose-p:mb-3 prose-li:leading-relaxed prose-li:mb-1.5'
           : 'prose-lg prose-p:leading-loose prose-p:mb-8 prose-li:leading-loose prose-li:mb-4'
-      } prose-p:text-muted-foreground prose-li:text-muted-foreground prose-headings:text-foreground prose-a:text-primary hover:prose-a:text-primary/80 prose-strong:text-foreground ${className}`}
+      } prose-p:text-slate-300 prose-li:text-slate-300 prose-headings:text-foreground prose-a:text-[#38BDF8] hover:prose-a:text-cyan-300 prose-strong:text-white prose-strong:font-semibold ${className}`}
     >
       <ReactMarkdown
         components={{
@@ -88,7 +88,7 @@ export function PremiumMarkdown({
                 transition={{ duration: 0.5 }}
                 className={`${
                   compact ? 'mb-3 text-sm md:text-[15px] leading-relaxed' : 'mb-10 text-lg leading-loose'
-                } text-muted-foreground/90 last:mb-0`}
+                } text-slate-300 last:mb-0`}
               >
                 {processChildren(children)}
               </motion.p>

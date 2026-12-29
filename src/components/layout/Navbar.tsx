@@ -120,7 +120,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
             transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.2 }}
-            className="absolute top-full left-0 w-full bg-[#020617]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl flex flex-col items-center py-6 gap-4 md:hidden"
+            className="absolute top-full left-0 w-full bg-[#0D1933]/95 backdrop-blur-xl border-b border-cyan-500/15 shadow-2xl flex flex-col items-center py-6 gap-4 md:hidden"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.href.slice(1);

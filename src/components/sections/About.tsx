@@ -48,10 +48,16 @@ export function About({
             transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.5, delay: 0.2 }}
             className="lg:col-span-5 space-y-6 min-w-0"
           >
-            {/* Profile Photo */}
-            <div className="glass-panel p-2 rounded-[2rem] relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-              <div className="aspect-[4/5] bg-muted rounded-[1.5rem] overflow-hidden relative border border-white/5">
+            {/* Profile Photo with Dual-Layer Animated Border Beam */}
+            <div className="relative rounded-[2rem] p-2 bg-[#020612] group shadow-[0_20px_50px_rgba(2,6,23,0.65)]">
+              {/* z-0: Dark navy interior + subtle royal-blue radial glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 rounded-[2rem] bg-[radial-gradient(circle_at_50%_35%,rgba(10,42,136,0.45)_0%,rgba(2,6,18,0.95)_75%)]"
+              />
+
+              {/* z-10: Clipped Portrait Image */}
+              <div className="relative z-10 aspect-[4/5] bg-muted rounded-[1.5rem] overflow-hidden">
                 <Image
                   src="/portfolio-assets/Profile/profile.jpeg"
                   alt="Vajjha Sai Krishna portrait"
@@ -60,6 +66,24 @@ export function About({
                   sizes="(max-width: 1024px) 92vw, 460px"
                 />
               </div>
+
+              {/* z-20: Static 1.5px muted royal-blue base border */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 rounded-[2rem] border-[1.5px] border-[rgba(59,130,246,0.22)]"
+              />
+
+              {/* z-21: Synchronized blurred bloom beam */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-[21] rounded-[2rem] portrait-border-beam-bloom"
+              />
+
+              {/* z-22: Crisp core cyan-blue beam */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-[22] rounded-[2rem] portrait-border-beam-core"
+              />
             </div>
 
             {/* Verified Competitive Programming Cards */}
